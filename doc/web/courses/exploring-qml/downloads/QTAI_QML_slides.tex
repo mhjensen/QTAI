@@ -1,0 +1,420 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,tikz}
+\definecolor{ink}{HTML}{15343D}\definecolor{accent}{HTML}{216963}
+\setbeamercolor{normal text}{fg=ink,bg=white}\setbeamercolor{frametitle}{fg=ink}\setbeamercolor{structure}{fg=accent}\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hspace{5mm}\scriptsize QTAI | Exploring quantum machine learning\hfill\insertframenumber\hspace{5mm}\vspace{3mm}}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\title{Exploring quantum machine learning}\subtitle{Understand the models. Test the promises. Keep the classical baseline.}\author{Morten Hjorth-Jensen | QTAI}\date{First iteration | 2 December 2026}
+\begin{document}\begin{frame}\titlepage\end{frame}
+\begin{frame}{What should participants leave with?}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item A clear account of encodings, kernels and trainable circuits.
+\item A practical classical baseline and a fair small-model comparison.
+\item A distinction between quantum-data opportunities and classical-image claims.
+\item A research question with a resource budget and stopping rule.
+\end{itemize}
+\end{frame}
+\begin{frame}{Two days, one connected example}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Day 1: motivation, classical MNIST, encoding and quantum kernels.
+\item Day 2: trainable circuits, quantum data, evidence and decisions.
+\item Core route: explanations, results and browser models.
+\item Optional route: three notebooks and editable Python.
+\end{itemize}
+\end{frame}
+\section{Why quantum machine learning?}
+\begin{frame}{Module 1: Why quantum machine learning?}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Separate classical data, quantum data and classical learning used for quantum science.
+\item Describe several possible benefits without treating any as automatic.
+\item State why classical ML is the operational starting point for ordinary images.
+\end{itemize}
+\end{frame}
+\begin{frame}{Three different conversations}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Classical images processed by a quantum model
+\item Quantum states processed before measurement
+\item Classical ML used for quantum science
+\end{itemize}
+\end{frame}
+\begin{frame}{What could make a quantum learner interesting?}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Useful structure matters more than Hilbert-space size
+\item Prediction quality, runtime and sample complexity are different
+\item State the comparator and the full resource budget
+\end{itemize}
+\end{frame}
+\begin{frame}{Why classical ML remains the main choice}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Strong inductive bias for images
+\item Mature training and deployment tools
+\item Quantum overhead needs a demonstrated compensating benefit
+\end{itemize}
+\end{frame}
+\begin{frame}{What our experiments can and cannot tell us}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Ten-class CNN: practical reference
+\item Matched binary task: model comparison
+\item All supplied quantum results are simulations
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss before revealing the answer}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item A team uses a classical neural network to calibrate qubit pulses. Has it demonstrated quantum machine learning advantage?
+\item Work in pairs, explain the assumptions, then compare with the workbook.
+\end{itemize}
+\end{frame}
+\section{MNIST and the classical CNN}
+\begin{frame}{Module 2: MNIST and the classical CNN}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Explain convolution, parameter sharing, pooling and a classifier head.
+\item Separate training, validation and final testing.
+\item Read measured learning curves, confusion matrices and seed variation.
+\end{itemize}
+\end{frame}
+\begin{frame}{Images, labels and a defensible split}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item 50,000 training / 10,000 validation / 10,000 test
+\item Checkpoint selection uses validation loss
+\item Three seeds share one split; test is not a tuning set
+\end{itemize}
+\end{frame}
+\begin{frame}{Why convolution is a useful assumption}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Local filters use image structure
+\item Weight sharing reuses a detector across positions
+\item ReLU supplies nonlinearity; pooling reduces resolution
+\end{itemize}
+{\small\[a_{kij}=\operatorname{ReLU}\!\left(b_k+\sum_{c,u,v}W_{kcuv}x_{c,i+u,j+v}\right)\]}
+\end{frame}
+\begin{frame}{The reference architecture}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item 1x28x28 to 8x14x14 to 16x7x7
+\item 784 flattened activations to 32 to 10 logits
+\item Five epochs with Adam; no architecture search
+\end{itemize}
+\end{frame}
+\begin{frame}{Read a result, not just a percentage}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Inspect confusion, loss curves and misclassified examples
+\item Record the protocol alongside the score
+\item MNIST performance is not a deployment guarantee
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss before revealing the answer}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item How many parameters are in the first 3 by 3 convolution with one input channel and eight output channels, including biases?
+\item Work in pairs, explain the assumptions, then compare with the workbook.
+\end{itemize}
+\end{frame}
+\begin{frame}{Actual ten-class MNIST run}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Mean accuracy: 97.88\%; seed SD: 0.11 pp.
+\item 50,000 training / 10,000 validation / 10,000 held-out test.
+\item Five epochs; checkpoint selected by validation loss.
+\item Compact teaching CNN, not a state-of-the-art optimisation campaign.
+\end{itemize}
+\end{frame}
+\begin{frame}{Classical learning curves}\centering\includegraphics[height=.76\textheight]{cnn-learning.pdf}\end{frame}
+\section{From pixels to quantum states}
+\begin{frame}{Module 3: From pixels to quantum states}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Connect amplitudes, measurement probabilities and expectation values.
+\item Distinguish basis, angle and amplitude encoding.
+\item Explain what four PCA features preserve and discard.
+\end{itemize}
+\end{frame}
+\begin{frame}{The minimum quantum vocabulary}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item A measurement yields a sample
+\item Gates are linear, norm-preserving operations
+\item Sixteen amplitudes are easy to simulate
+\end{itemize}
+{\small\[|\psi\rangle=\alpha|0\rangle+\beta|1\rangle,\quad P(1)=|\beta|^2,\quad |\alpha|^2+|\beta|^2=1\]}
+\end{frame}
+\begin{frame}{Three ways to encode classical information}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Basis: binary values; angle: rotations; amplitude: normalised vectors
+\item 784 pixels can fit in 10 amplitude qubits
+\item Compact storage does not imply cheap state preparation
+\end{itemize}
+\end{frame}
+\begin{frame}{Our four-feature route}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item PCA fit only on training images
+\item Four shared angles for every feature-based model
+\item Check compression against a raw-image baseline
+\end{itemize}
+{\small\[a_j=\pi\tanh\!\left(\frac{z_j}{2s_j}\right),\qquad z=\operatorname{PCA}_{\rm train}(x)\]}
+\end{frame}
+\begin{frame}{Why encoding changes the hypothesis}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Rotations yield trigonometric features
+\item Data re-uploading changes the feature map
+\item A common final unitary cancels from state overlaps
+\end{itemize}
+{\small\[\langle\phi(x)|V^\dagger V|\phi(x\prime)\rangle=\langle\phi(x)|\phi(x\prime)\rangle\]}
+\end{frame}
+\begin{frame}{Discuss before revealing the answer}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item A slide claims 784 pixels become ten qubits and therefore loading is exponentially faster. What is missing?
+\item Work in pairs, explain the assumptions, then compare with the workbook.
+\end{itemize}
+\end{frame}
+\section{Quantum kernels and classical competitors}
+\begin{frame}{Module 4: Quantum kernels and classical competitors}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Explain a fidelity kernel and a support-vector classifier.
+\item Estimate training and inference measurement costs.
+\item Use an ablation to test whether entanglement contributes.
+\end{itemize}
+\end{frame}
+\begin{frame}{Learn from similarities}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item A kernel supplies similarity; an SVM fits the decision rule
+\item Compare linear, RBF and quantum kernels
+\item Exact fidelity Gram matrices are positive semidefinite
+\end{itemize}
+{\small\[K(x,x\prime)=|\langle\phi(x)|\phi(x\prime)\rangle|^2=\operatorname{Tr}[\rho(x)\rho(x\prime)]\]}
+\end{frame}
+\begin{frame}{From a circuit to an estimated number}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Encode, uncompute, count all-zero outcomes
+\item Finite shots perturb kernel entries
+\item Noise and matrix repair are part of the method
+\end{itemize}
+\end{frame}
+\begin{frame}{A small model can require many circuit calls}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item 600 training examples: 179,700 distinct pairs
+\item At 1,024 shots: 184 million preparations before validation
+\item Inference and hyperparameter trials add costs
+\end{itemize}
+\end{frame}
+\begin{frame}{The matched experiment}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Same split, same features, nine configurations per SVM family
+\item Product-state kernel is an explicit classical ablation
+\item Winning this small comparison is not a speedup proof
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss before revealing the answer}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item For N=100 training samples and 512 shots per distinct off-diagonal pair, how many preparations are required?
+\item Work in pairs, explain the assumptions, then compare with the workbook.
+\end{itemize}
+\end{frame}
+\begin{frame}{Matched binary experiment}\centering\includegraphics[height=.77\textheight]{matched-results.pdf}\end{frame}
+\section{Trainable circuits and hybrid models}
+\begin{frame}{Module 5: Trainable circuits and hybrid models}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Write the output of a variational quantum classifier.
+\item Explain the parameter-shift rule and its assumptions.
+\item Compare a trained quantum component with a classical replacement.
+\end{itemize}
+\end{frame}
+\begin{frame}{What the quantum neural network actually computes}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Encode, apply trainable gates, measure, fit a readout
+\item A classical optimiser closes the loop
+\item Unitary gates are not nonlinear activations
+\end{itemize}
+{\small\[f_j(x)=\langle\psi|Z_j|\psi\rangle,\qquad p=\sigma\!\left(\sum_jw_jf_j+b\right)\]}
+\end{frame}
+\begin{frame}{Our small circuit}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Four qubits, three re-uploading layers
+\item 12 rotation angles + four readout weights + bias
+\item Compare MLP and circuit without CNOTs
+\end{itemize}
+\end{frame}
+\begin{frame}{How to differentiate a measurement}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Shift the expectation, then use the loss chain rule
+\item Single-occurrence Pauli rotations have a two-evaluation rule
+\item Autodiff on a simulator is not a hardware gradient cost
+\end{itemize}
+{\small\[\frac{\partial f}{\partial\theta}=\frac{f(\theta+\pi/2)-f(\theta-\pi/2)}{2}\]}
+\end{frame}
+\begin{frame}{Shots, gradients and trainability}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Sampling uncertainty decreases as 1/sqrt(shots)
+\item Small trainable examples do not establish scaling
+\item Readout-noise experiment keeps the trained model fixed
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss before revealing the answer}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Estimate the shifted-circuit shot count for one gradient update with 12 independent angles, batch size 32 and 1,024 shots per setting.
+\item Work in pairs, explain the assumptions, then compare with the workbook.
+\end{itemize}
+\end{frame}
+\begin{frame}{Inference with shots and readout errors}\centering\includegraphics[height=.76\textheight]{shots-readout.pdf}\end{frame}
+\section{Quantum CNNs, quantum data and generative models}
+\begin{frame}{Module 6: Quantum CNNs, quantum data and generative models}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Distinguish a quantum convolutional circuit from image quanvolution.
+\item Explain why quantum data changes the opportunity.
+\item Describe generative QML without promising a generic speedup.
+\end{itemize}
+\end{frame}
+\begin{frame}{What a quantum convolutional network means}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item QCNNs organise local quantum operations across scales
+\item Pooling must be physically specified
+\item Quantum-state inputs differ from classical pixel arrays
+\end{itemize}
+\end{frame}
+\begin{frame}{Quanvolution and quantum classifier heads}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Patch circuits create classical features for a later model
+\item 196 patches at 1,024 shots: 200,704 preparations per image
+\item Compare with classical convolutions and random features
+\end{itemize}
+\end{frame}
+\begin{frame}{Why quantum data is a distinct opportunity}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Quantum access can preserve information lost by measurement
+\item Sample complexity counts experimental copies
+\item Specify the measurement and memory assumptions
+\end{itemize}
+\end{frame}
+\begin{frame}{Sampling, generative models and future algorithms}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Born machines model distributions by circuit sampling
+\item Distribution quality needs task-appropriate evaluation
+\item Fault-tolerant promises require complete resource assumptions
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss before revealing the answer}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Why should a quantum-state phase-recognition result not be advertised as faster MNIST classification?
+\item Work in pairs, explain the assumptions, then compare with the workbook.
+\end{itemize}
+\end{frame}
+\section{Where we stand: evidence and limitations}
+\begin{frame}{Module 7: Where we stand: evidence and limitations}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Distinguish proofs, simulations, hardware demonstrations and practical advantage.
+\item Interpret the course's measured results without overclaiming.
+\item Ask what evidence could change a classical-first decision.
+\end{itemize}
+\end{frame}
+\begin{frame}{Four kinds of evidence}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Proof, simulation, hardware and practical advantage differ
+\item State the date and the scope of the evidence
+\item Classical-first is a task-specific decision
+\end{itemize}
+\end{frame}
+\begin{frame}{Two useful contemporary cases}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Theory: inspect the permitted data access
+\item Hardware inference: distinguish training from testing
+\item Parameter efficiency is not computational advantage
+\end{itemize}
+\end{frame}
+\begin{frame}{Read the results supplied with this course}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Read the task and split before the accuracy
+\item Distinguish seed variation from sampling uncertainty
+\item Retain predictions for paired error analysis
+\end{itemize}
+\end{frame}
+\begin{frame}{What would make the next experiment convincing?}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Predeclare the metric and competitive baseline
+\item Ablate quantum components and account for the whole pipeline
+\item Replicate before changing an operational system
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss before revealing the answer}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item A paper reports an accuracy gain on a simulated four-qubit model. Which claim is supported?
+\item Work in pairs, explain the assumptions, then compare with the workbook.
+\end{itemize}
+\end{frame}
+\section{A practical decision and a research plan}
+\begin{frame}{Module 8: A practical decision and a research plan}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Choose between a classical solution, a small QML study and a longer research effort.
+\item Define a reproducible benchmark and a stopping rule.
+\item Explain the promise and the present limits to a non-specialist colleague.
+\end{itemize}
+\end{frame}
+\begin{frame}{Begin with the application}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Name the input, output and cost of an error
+\item Build the strongest affordable established approach
+\item Quantum data may require a measurement-protocol baseline
+\end{itemize}
+\end{frame}
+\begin{frame}{Design a minimal informative experiment}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item One narrow hypothesis per experiment
+\item Preserve split indices, configurations and predictions
+\item Negative results can resolve a useful uncertainty
+\end{itemize}
+\end{frame}
+\begin{frame}{Set a decision rule before seeing the score}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Predeclare benefit, budget and uncertainty
+\item Stop when the distinguishing contribution disappears
+\item Separate scientific interest from a deployment case
+\end{itemize}
+\end{frame}
+\begin{frame}{Explain the promise without the hype}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Explain a mechanism and its conditions
+\item Keep classical competence while learning quantum methods
+\item Finish with a testable next step
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss before revealing the answer}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Draft a one-sentence hypothesis for the four-feature MNIST experiment.
+\item Work in pairs, explain the assumptions, then compare with the workbook.
+\end{itemize}
+\end{frame}
+\begin{frame}{Capstone: defend a feasibility brief}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Define the input, desired output and useful metric.
+\item Name a competitive classical or measurement-protocol baseline.
+\item Specify the quantum component and its proposed mechanism.
+\item Fix splits, preprocessing and a fair model-selection budget.
+\item Estimate total resources and state what the estimate excludes.
+\item Give a success criterion, a stopping rule and the next uncertainty to resolve.
+\end{itemize}
+\end{frame}
+\begin{frame}{Exit questions}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Why does a large Hilbert space not guarantee useful learning?
+\item What does a fair hybrid-model ablation hold fixed?
+\item When does quantum access change the learning problem?
+\item What would make you revise the classical-first decision?
+\end{itemize}
+\end{frame}
+\begin{frame}{Selected evidence and its scope}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item B1: Bowles et al. (2024), small-model benchmarking.
+\item B3: Huang et al. (2022), learning from quantum experiments.
+\item B4: Cong et al. (2019), quantum-state QCNNs.
+\item B7-B8: recent theoretical and hardware cases; read their assumptions.
+\end{itemize}
+\small Full titles, links and limits are in the workbook and sources page.\par\end{frame}
+\appendix
+\begin{frame}{Mathematical backup: a kernel with no entanglement}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item For one RY encoding the fidelity is a squared cosine.
+\item For independent wires the overlaps multiply.
+\item Our two repeated rotations double the angle; no quantum device is needed to evaluate this product.
+\end{itemize}
+\[K(a,b)=\prod_{j=1}^{4}\cos^2(a_j-b_j).\]\end{frame}
+\begin{frame}{Mathematical backup: resource accounting}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Kernel construction: distinct off-diagonal pairs times shots.
+\item Parameter shift: two shifted expectations per independent circuit parameter and example.
+\item Readout heads are classical; shared commuting observables can use the same shots.
+\end{itemize}
+\[N_{\rm shots}^{\rm kernel}=\frac{N(N-1)}2S,\quad N_{\rm shots}^{\rm grad}=2PBS.\]\end{frame}
+\end{document}

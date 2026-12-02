@@ -1,0 +1,426 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern,amsmath,amssymb,booktabs,longtable,enumitem,xcolor,fancyhdr,graphicx}
+\usepackage[margin=23mm]{geometry}\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,breaklinks=true]{hyperref}
+\definecolor{teal}{HTML}{216963}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setcounter{tocdepth}{1}
+\setlist[itemize]{itemsep=3pt,topsep=4pt,leftmargin=*}\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small QTAI | Exploring quantum machine learning}\fancyhead[R]{\small Workbook}\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}\emergencystretch=3em
+\begin{document}\begin{titlepage}\vspace*{18mm}{\Large\color{teal}QTAI learning | Course 4}\par\vspace{14mm}
+{\Huge\bfseries Exploring quantum machine learning\par}\vspace{10mm}{\Large Understand the models. Test the promises.\par Keep the classical baseline.\par}\vspace{10mm}
+{\large Learner workbook\par Morten Hjorth-Jensen\par First iteration: 2 December 2026\par}\vspace{8mm}
+Based on FYS-STK4155, FYS5429 and FYS5419. Eight lessons, 24 exercises with worked answers, actual MNIST experiments, optional notebooks and a feasibility capstone.\par
+\vfill\textbf{Two complementary routes}\par
+Read the lessons and try the browser models without installing software. For the computational route, extract the teaching package and work through the three notebooks. Basic supervised learning is helpful; linear algebra and Python are optional extensions.\par
+All quantum experiments in this package are classical simulations. Published quantum-hardware research is discussed separately. An independent QTAI course; no university accreditation is implied.
+\end{titlepage}\tableofcontents\clearpage
+\section*{How to use the course}\addcontentsline{toc}{section}{How to use the course}
+The two days contain 11 hours of teaching and activities, plus 75 minutes of breaks per day. Each module includes explanation, prediction, experiments and discussion. Try the exercises before consulting the answer section. The core question is always: what mechanism could help this task, and what would count as convincing evidence?\par
+\begin{longtable}{@{}p{15mm}p{27mm}p{110mm}@{}}\toprule Day & Time & Session\\\midrule
+Day 1 & 09:00-10:15 & Why QML? Data, promises and the classical starting point\\
+Day 1 & 10:15-10:30 & Break\\
+Day 1 & 10:30-11:45 & MNIST and the classical CNN; inspect a training run\\
+Day 1 & 11:45-12:30 & Lunch\\
+Day 1 & 12:30-13:45 & From pixels to states; inspect PCA and encoding\\
+Day 1 & 13:45-14:00 & Break\\
+Day 1 & 14:00-15:15 & Kernels; reproduce the matched comparison\\
+Day 1 & 15:15-15:45 & Capstone part 1: specify the task and baseline\\
+Day 2 & 09:00-10:15 & Trainable circuits; gradients and measurements\\
+Day 2 & 10:15-10:30 & Break\\
+Day 2 & 10:30-11:45 & QCNNs, quantum data and generative directions\\
+Day 2 & 11:45-12:30 & Lunch\\
+Day 2 & 12:30-13:45 & Read the evidence; compare models and noise effects\\
+Day 2 & 13:45-14:00 & Break\\
+Day 2 & 14:00-15:15 & Practical decisions and research design\\
+Day 2 & 15:15-15:45 & Capstone part 2: challenge and revise the feasibility brief\\
+\bottomrule\end{longtable}
+\clearpage\section{Why quantum machine learning?}
+\textit{Start with the learning task and the physical form of the data.}\par
+\subsection*{Learning outcomes}
+\begin{itemize}
+\item Separate classical data, quantum data and classical learning used for quantum science.
+\item Describe several possible benefits without treating any as automatic.
+\item State why classical ML is the operational starting point for ordinary images.
+\end{itemize}
+\subsection{Three different conversations}
+In ordinary supervised learning we receive examples and labels, fit a model, and ask it to predict labels for new examples. MNIST supplies classical pixel values and digit labels. A quantum classifier for MNIST must first convert some representation of those numbers into quantum operations. The input is not already a quantum image.
+
+ In learning from quantum data, the input can instead be a physical quantum state from an experiment. Processing several copies coherently can provide access that is lost when each copy is measured separately. A third activity uses entirely classical machine learning to calibrate a quantum device or approximate a quantum system. All three are useful research directions, but they make different claims.
+\subsection{What could make a quantum learner interesting?}
+A carefully designed quantum model might represent a useful similarity or distribution that is costly for classical computers to reproduce. A quantum processor might reduce the number of experiments needed to infer a property of a quantum system. A future fault-tolerant algorithm might accelerate a well-defined subroutine under appropriate input and output assumptions. These are reasons to investigate QML.
+
+ The proposed benefit must be named. Better prediction on limited data, faster training, faster inference, fewer physical experiments and lower energy use are distinct outcomes. A model that uses fewer adjustable angles but more repetitions per prediction may improve one metric while worsening another. The word advantage is incomplete until the resource and comparator are specified.
+\subsection{Why classical ML remains the main choice}
+For classical images, established convolutional models already exploit locality and repeated visual patterns. Their training uses mature numerical libraries, automatic differentiation and efficient processors. Data pipelines, deployment, monitoring and retraining are well understood. A small classical baseline is inexpensive to build, inspect and improve.
+
+ Replacing part of that pipeline with a quantum circuit adds encoding, repeated state preparation, measurement and hardware-access costs. These costs require a compensating benefit on the actual task. For this course's MNIST problem the sensible default is a classical CNN. That is an evidence-based engineering choice, not a theorem that quantum learning can never help.
+\subsection{What our experiments can and cannot tell us}
+The first experiment trains a compact CNN to classify all ten digits using the original images. The second asks a different question: given a small, fixed 3-versus-8 dataset and four shared features, how do classical kernels, a quantum kernel and a trainable circuit compare? A small binary CNN provides an additional check using the same examples but their original pixels.
+
+ Every quantum calculation in this package is a classical state-vector simulation. The reported results are actual executions of these programs; they are not measurements from a quantum processor. They teach modelling and fair comparison. They cannot establish a quantum runtime advantage or predict the performance of a large fault-tolerant device.
+\begin{quote}\color{teal}\textbf{Keep this idea:} A promising mechanism is a hypothesis to test, not a performance result.\end{quote}
+\subsection*{Check your understanding}
+\textbf{Exercise 1.1.} A team uses a classical neural network to calibrate qubit pulses. Has it demonstrated quantum machine learning advantage?\par\vspace{3mm}
+\textbf{Exercise 1.2.} A model has 17 trainable parameters and another has 114. What further information is needed to decide which is cheaper?\par\vspace{3mm}
+\textbf{Exercise 1.3.} Why keep the all-digit CNN and the binary quantum experiment in separate tables?\par\vspace{3mm}
+\subsection*{Teaching connections}
+\href{https://github.com/CompPhysics/QuantumComputingMachineLearning/blob/47cd489e91ada5accc586586ad5894086131045f/doc/src/week1/week1.do.txt}{FYS5419: quantum states, gates and measurement, week 1}\par
+\href{https://github.com/CompPhysics/AdvancedMachineLearning/blob/d4dc0e7df34acfc38bc94a022dd4164fa89accc6/doc/src/week5/week5.do.txt}{FYS5429: CNNs, MNIST and PyTorch, week 5}\par
+Research connections: B2, B3. See the annotated evidence list.
+\clearpage\section{MNIST and the classical CNN}
+\textit{Build a reference that earns its place in the comparison.}\par
+\subsection*{Learning outcomes}
+\begin{itemize}
+\item Explain convolution, parameter sharing, pooling and a classifier head.
+\item Separate training, validation and final testing.
+\item Read measured learning curves, confusion matrices and seed variation.
+\end{itemize}
+\subsection{Images, labels and a defensible split}
+MNIST contains 60,000 standard training images and 10,000 standard test images. Each image is a 28 by 28 grayscale array, and each label is an integer from zero to nine. Dividing pixels by 255 applies a fixed unit conversion; it does not estimate a statistic from the test set.
+
+ We reserve a balanced 10,000-image validation subset from the original training set and train on the remaining 50,000. The official test set is held aside. We train for five epochs and choose the checkpoint with the lowest validation cross-entropy. Only that checkpoint is evaluated on the test set. Three predeclared initialisation seeds show some training variability on the same split; they do not measure variability over all possible datasets.
+\subsection{Why convolution is a useful assumption}
+A convolutional layer applies a small learned filter at many positions. The same coefficients can detect a short edge wherever it appears. Sharing the filter reduces the number of independent parameters compared with connecting every output to every input pixel. Multiple channels learn different patterns, and deeper layers combine earlier patterns.
+
+ The operation commonly implemented in CNN libraries is cross-correlation, although it is called convolution. A ReLU supplies a nonlinear transformation. Max pooling reduces spatial resolution by retaining the largest activation in each small window. Neither operation guarantees complete translation invariance: boundaries, strides and the later classifier still matter.
+{\small\[a_{kij}=\operatorname{ReLU}\!\left(b_k+\sum_{c,u,v}W_{kcuv}x_{c,i+u,j+v}\right)\]}
+\subsection{The reference architecture}
+The implemented network has two 3 by 3 convolutional layers with 8 and 16 output channels, padding that preserves each input size, and a 2 by 2 max pool after each layer. The spatial sizes are 28, 14 and 7. Flattening therefore gives 16 times 7 times 7 values. A 32-unit hidden layer feeds ten output logits.
+
+ Cross-entropy converts the logits into a classification objective, and Adam updates the weights. This is a compact teaching adaptation of the CNN workflows in FYS-STK4155 and FYS5429. It is not a search for the best MNIST score. We deliberately retain a straightforward architecture whose dimensions and assumptions participants can check.
+\subsection{Read a result, not just a percentage}
+An accuracy value estimates performance on a particular sample and task. A confusion matrix shows which digits are confused. A validation learning curve distinguishes a still-improving run from one whose training loss improves while held-out performance deteriorates. Inspection of mistakes can reveal ambiguity, preprocessing problems or missing invariances.
+
+ The supplied report records seeds, split indices, model sizes, selected epochs, timings and predictions. Timings describe this CPU and implementation, including validation in training time. They exclude installation and data acquisition and are not comparisons with QPU time. A deployable system would also require evaluation on the handwriting and image conditions of its intended users.
+\begin{quote}\color{teal}\textbf{Keep this idea:} A useful classical baseline includes a reproducible evaluation protocol.\end{quote}
+\subsection*{Check your understanding}
+\textbf{Exercise 2.1.} How many parameters are in the first 3 by 3 convolution with one input channel and eight output channels, including biases?\par\vspace{3mm}
+\textbf{Exercise 2.2.} Why is selecting the best epoch by test accuracy a problem?\par\vspace{3mm}
+\textbf{Exercise 2.3.} Would three seeds on one split establish that a 0.3 percentage-point improvement is reliable?\par\vspace{3mm}
+\subsection*{Teaching connections}
+\href{https://github.com/CompPhysics/MachineLearning/blob/38fc169db2da32e66625b529dc9be9eb7492a0dc/doc/src/week45/week45.do.txt}{FYS-STK4155: CNNs and image learning, weeks 44-45}\par
+\href{https://github.com/CompPhysics/AdvancedMachineLearning/blob/d4dc0e7df34acfc38bc94a022dd4164fa89accc6/doc/src/week5/week5.do.txt}{FYS5429: CNNs, MNIST and PyTorch, week 5}\par
+Research connections: D1. See the annotated evidence list.
+\begin{center}\includegraphics[width=.90\linewidth]{cnn-learning.pdf}\par\small Actual CNN validation histories, three initialisations.\end{center}
+\clearpage\section{From pixels to quantum states}
+\textit{Encoding is a modelling decision and a resource cost.}\par
+\subsection*{Learning outcomes}
+\begin{itemize}
+\item Connect amplitudes, measurement probabilities and expectation values.
+\item Distinguish basis, angle and amplitude encoding.
+\item Explain what four PCA features preserve and discard.
+\end{itemize}
+\subsection{The minimum quantum vocabulary}
+A pure qubit state has two complex amplitudes whose squared magnitudes sum to one. Measurement in the computational basis produces a classical zero or one. Relative phases affect later interference, but one measurement does not reveal all amplitudes. A unitary gate changes the state linearly and preserves its norm.
+
+ Several qubits can be entangled, meaning the joint state cannot be described as independent subsystem states. A four-qubit pure state has 16 amplitudes and is easy to simulate classically. The number of amplitudes grows exponentially, but neither this count nor the presence of entanglement proves that the particular learning task is hard classically.
+{\small\[|\psi\rangle=\alpha|0\rangle+\beta|1\rangle,\quad P(1)=|\beta|^2,\quad |\alpha|^2+|\beta|^2=1\]}
+\subsection{Three ways to encode classical information}
+Basis encoding writes binary data into computational-basis states. Angle encoding uses numbers as rotation angles, possibly reusing wires over several layers. Amplitude encoding normalises a vector and places its entries into amplitudes. Each choice gives the learning model a different geometry and different access to information.
+
+ Padding 784 pixels to 1,024 entries allows a formal ten-qubit amplitude representation. It does not load an arbitrary image in ten elementary operations. General state preparation costs can grow with the vector length, and preparing one state is not the same as preparing all training examples. Normalisation also discards an overall magnitude unless it is provided separately. Attractive asymptotic input assumptions must be stated explicitly.
+\subsection{Our four-feature route}
+The binary experiment keeps digits 3 and 8 and uses 600 training, 200 validation and 1,000 test images, equally divided between the classes. PCA is fitted only on the 600 training images. It finds four directions of high training-data variance. Each projected coordinate is divided by its training-set standard deviation and mapped smoothly into a bounded angle.
+
+ Every feature-based classical and quantum model receives these same four angles. The PCA components, scaling statistics and explained-variance fractions are saved. PCA is unsupervised: a high-variance direction need not be the most discriminative one. Compression can remove digit details before any quantum circuit operates. The raw-image binary CNN tests a different representation of the same examples.
+{\small\[a_j=\pi\tanh\!\left(\frac{z_j}{2s_j}\right),\qquad z=\operatorname{PCA}_{\rm train}(x)\]}
+\subsection{Why encoding changes the hypothesis}
+For one qubit, a Y rotation encodes an angle into a state with cosine and sine amplitudes. For several independent wires, products of these amplitudes already generate nonlinear functions of the original features. Applying further data-dependent gates changes the feature map. Re-uploading data at several depths is therefore a representational choice, not simply repetition for its own sake.
+
+ A fixed unitary applied at the end of every encoded state preserves every inner product. It cannot change a fidelity kernel, even if it creates entanglement. Our kernel map therefore re-encodes data between entangling blocks. This is an instructive example of checking algebra before attributing an improvement to a circuit diagram.
+{\small\[\langle\phi(x)|V^\dagger V|\phi(x\prime)\rangle=\langle\phi(x)|\phi(x\prime)\rangle\]}
+\begin{quote}\color{teal}\textbf{Keep this idea:} Inspect what the encoder costs, preserves and makes easy to learn.\end{quote}
+\subsection*{Check your understanding}
+\textbf{Exercise 3.1.} A slide claims 784 pixels become ten qubits and therefore loading is exponentially faster. What is missing?\par\vspace{3mm}
+\textbf{Exercise 3.2.} Why not fit PCA on all available training and test images before making the split?\par\vspace{3mm}
+\textbf{Exercise 3.3.} For a product RY encoding, what is the squared overlap between angles a and b on one qubit?\par\vspace{3mm}
+\subsection*{Teaching connections}
+\href{https://github.com/CompPhysics/QuantumComputingMachineLearning/blob/47cd489e91ada5accc586586ad5894086131045f/doc/src/week1/week1.do.txt}{FYS5419: quantum states, gates and measurement, week 1}\par
+\href{https://github.com/CompPhysics/QuantumComputingMachineLearning/blob/47cd489e91ada5accc586586ad5894086131045f/doc/src/week13/week13.do.txt}{FYS5419: support vector machines and quantum kernels, week 13}\par
+Research connections: B2, B6. See the annotated evidence list.
+\begin{center}\includegraphics[width=.90\linewidth]{mnist-examples.pdf}\par\small Examples from the exact held-out binary MNIST split.\end{center}
+\clearpage\section{Quantum kernels and classical competitors}
+\textit{A quantum similarity can still feed a classical learning algorithm.}\par
+\subsection*{Learning outcomes}
+\begin{itemize}
+\item Explain a fidelity kernel and a support-vector classifier.
+\item Estimate training and inference measurement costs.
+\item Use an ablation to test whether entanglement contributes.
+\end{itemize}
+\subsection{Learn from similarities}
+A kernel classifier compares a new example with selected training examples. A linear kernel compares vectors by their dot product. An RBF kernel decreases with squared distance, with a width parameter that controls how local the comparison is. The classifier also has a regularisation parameter that balances fitting and margin constraints.
+
+ A fidelity quantum kernel compares encoded states using the squared magnitude of their overlap. This is the Hilbert-Schmidt inner product of their pure-state density matrices, so the exact Gram matrix is positive semidefinite. The optimiser that fits the SVM remains classical. Calling the full method a QSVM does not mean that every stage executes on a quantum computer.
+{\small\[K(x,x\prime)=|\langle\phi(x)|\phi(x\prime)\rangle|^2=\operatorname{Tr}[\rho(x)\rho(x\prime)]\]}
+\subsection{From a circuit to an estimated number}
+If the encoder and its inverse are available, apply the first encoder and then the inverse of the second. The probability of an all-zero result equals the squared overlap. Repeating the circuit estimates that probability. This overlap-test description assumes pure states and ideal inverse operations; real noise changes what is measured.
+
+ Finite samples introduce uncertainty into each kernel entry. Independently estimated entries may produce a matrix with small negative eigenvalues even when the exact kernel is valid. Symmetrisation and positive-semidefinite corrections may help an implementation but also change the estimator. They need to be reported rather than hidden inside a comparison.
+\subsection{A small model can require many circuit calls}
+For N training examples there are N(N-1)/2 distinct off-diagonal pairs. With 600 examples that is 179,700 pair evaluations. At 1,024 shots per pair, training-kernel construction alone would require 184,012,800 state preparations. That estimate assumes unit diagonal, symmetry and one measurement setting; it excludes validation, tuning and errors.
+
+ Inference also costs work. Evaluating 1,000 test images against all 600 training examples would require 600,000 additional overlaps, although an SVM can use only its support vectors and some methods exploit further structure. The simulator computes overlaps by matrix multiplication; its measured runtime is not the hardware time for those repeated experiments.
+\subsection{The matched experiment}
+We compare linear and RBF SVMs, a product-state quantum kernel and a kernel with repeated encoding and CNOT entanglers. Each receives the same four angles and labels. Each kernel family receives nine predeclared configurations: regularisation choices and, when relevant, feature-map scale or RBF width. Validation accuracy chooses the configuration; the test set is used afterwards.
+
+ The product-state circuit is an ablation. In this specific implementation its two repeated RY encodings combine into one doubled rotation, so its kernel also has an explicit product-of-cosines formula. If it performs well, that is evidence that a simple classical trigonometric similarity captures useful structure. If the entangled map wins on this split, that is a local modelling result requiring stronger tests before any advantage claim.
+\begin{quote}\color{teal}\textbf{Keep this idea:} Measure the contribution of the quantum component and include the cost of estimating it.\end{quote}
+\subsection*{Check your understanding}
+\textbf{Exercise 4.1.} For N=100 training samples and 512 shots per distinct off-diagonal pair, how many preparations are required?\par\vspace{3mm}
+\textbf{Exercise 4.2.} Does a classically difficult kernel automatically give a good classifier?\par\vspace{3mm}
+\textbf{Exercise 4.3.} If the entangled kernel and product kernel have nearly equal test accuracy, what should be checked next?\par\vspace{3mm}
+\subsection*{Teaching connections}
+\href{https://github.com/CompPhysics/QuantumComputingMachineLearning/blob/47cd489e91ada5accc586586ad5894086131045f/doc/src/week13/week13.do.txt}{FYS5419: support vector machines and quantum kernels, week 13}\par
+Research connections: B1, B6. See the annotated evidence list.
+\clearpage\section{Trainable circuits and hybrid models}
+\textit{Follow encoding, measurement, loss and optimisation as one calculation.}\par
+\subsection*{Learning outcomes}
+\begin{itemize}
+\item Write the output of a variational quantum classifier.
+\item Explain the parameter-shift rule and its assumptions.
+\item Compare a trained quantum component with a classical replacement.
+\end{itemize}
+\subsection{What the quantum neural network actually computes}
+An encoder prepares a data-dependent state, trainable gates transform it, and measurement gives an expectation or a sample. A classical readout maps that result to a score or probability. A classical optimiser changes the gate parameters using training examples and a loss. The resulting workflow is hybrid even when the prediction is called a quantum neural network.
+
+ Gates do not replace ReLU activations: unitary evolution is linear in the state. Nonlinear dependence on classical inputs can enter through the encoding, repeated data injection, probability calculations and a classical output map. Making these operations explicit is more informative than identifying qubits with ordinary neurons.
+{\small\[f_j(x)=\langle\psi|Z_j|\psi\rangle,\qquad p=\sigma\!\left(\sum_jw_jf_j+b\right)\]}
+\subsection{Our small circuit}
+The model has four qubits and three layers. Each layer adds a trainable angle to each of the four input angles, applies Y rotations, then uses a ring of CNOT gates. Twelve rotation parameters plus four classical readout weights and a bias give seventeen trained numbers. We measure Z on each wire; each expectation lies between minus one and one. The four observables commute and can be estimated from the same measured bit strings. This readout also gives the no-entangler ablation access to all four input features.
+
+ We train both the entangled version and a version with the CNOT gates removed. A small classical MLP receives the same four inputs. Each neural model is run with the same three stated seeds and a fixed training budget, selecting the checkpoint by validation loss. These budgets do not amount to exhaustive hyperparameter optimisation, and parameter counts are intentionally not treated as equal computational costs.
+\subsection{How to differentiate a measurement}
+For a gate exp(-i theta P/2), with a Pauli generator P and one independent occurrence of its parameter, the derivative of an expectation is half the difference between two evaluations shifted by plus and minus pi/2. The circuit output, rather than the entire cross-entropy loss, is shifted. The ordinary chain rule then connects the output derivative to the loss.
+
+ A parameter reused in several gates requires summing the contributions of its occurrences, or another valid generalised rule. Our implementation uses automatic differentiation of the exact state vector, and the notebook checks selected derivatives against parameter shifts and finite differences. This verifies the mathematical model but does not simulate the expense of estimating every gradient on hardware.
+{\small\[\frac{\partial f}{\partial\theta}=\frac{f(\theta+\pi/2)-f(\theta-\pi/2)}{2}\]}
+\subsection{Shots, gradients and trainability}
+For a plus-or-minus-one observable, the standard error of the sample mean is sqrt((1-f squared)/S), where S is the number of shots. The worst case is one over sqrt(S). An output accurate to one percent therefore needs about 10,000 shots for a one-standard-error target, not a guaranteed one-percent error bound.
+
+ Certain random or highly expressive circuit families suffer barren plateaus: useful gradient information becomes exponentially hard to resolve as size grows. Local costs, structure and suitable initialisation can help particular designs but are not universal remedies. Our four-qubit training run neither demonstrates nor disproves asymptotic trainability. We separately vary shot count and a specified readout-flip probability after training, without claiming a complete device-noise simulation.
+\begin{quote}\color{teal}\textbf{Keep this idea:} A hybrid model must justify its quantum component against a credible replacement.\end{quote}
+\subsection*{Check your understanding}
+\textbf{Exercise 5.1.} Estimate the shifted-circuit shot count for one gradient update with 12 independent angles, batch size 32 and 1,024 shots per setting.\par\vspace{3mm}
+\textbf{Exercise 5.2.} Can the parameter-shift rule be applied directly to a cross-entropy loss with no chain rule?\par\vspace{3mm}
+\textbf{Exercise 5.3.} A hybrid CNN with a quantum head improves over a weak linear head. What further baseline is needed?\par\vspace{3mm}
+\subsection*{Teaching connections}
+\href{https://github.com/CompPhysics/QuantumComputingMachineLearning/blob/47cd489e91ada5accc586586ad5894086131045f/doc/src/week15/Backup/qnn.do.txt}{FYS5419: trainable circuits and quantum neural networks}\par
+\href{https://github.com/CompPhysics/QuantumComputingMachineLearning/blob/47cd489e91ada5accc586586ad5894086131045f/doc/src/week15/programs/qnn_vs_nn.py}{FYS5419: explicit-gate QNN versus classical NN example}\par
+Research connections: B5. See the annotated evidence list.
+\clearpage\section{Quantum CNNs, quantum data and generative models}
+\textit{Related names can hide different inputs and different computational tasks.}\par
+\subsection*{Learning outcomes}
+\begin{itemize}
+\item Distinguish a quantum convolutional circuit from image quanvolution.
+\item Explain why quantum data changes the opportunity.
+\item Describe generative QML without promising a generic speedup.
+\end{itemize}
+\subsection{What a quantum convolutional network means}
+A quantum convolutional architecture applies structured local operations to a register, then reduces the number of active degrees of freedom through a pooling procedure. Its hierarchy can be suited to structure across scales. It is not obtained simply by replacing every scalar multiplication in an image CNN with a quantum gate.
+
+ The original QCNN work studies quantum-state phase recognition and quantum error correction [B4]. When an input is a many-body state already produced in an experiment, the circuit acts directly on that state. Turning classical images into such an input is an additional task that must be included in an image-classification comparison.
+\subsection{Quanvolution and quantum classifier heads}
+In an image quanvolution scheme, a small circuit processes each classical pixel patch and returns measured features. A conventional classifier then combines these features. A separate hybrid design first uses a classical encoder or CNN and replaces its final head with a quantum circuit. Both are valid experiments, but neither is automatically the quantum-state QCNN just described.
+
+ Consider a 28 by 28 image split into non-overlapping 2 by 2 patches. There are 196 patches. At 1,024 shots per patch, producing one set of jointly measurable patch features requires 200,704 state preparations per image. Fifty thousand training images would require over ten billion preparations even before iterative training. Fixed feature maps can cache outputs, and batching can reduce overhead, but the resource estimate remains central.
+\subsection{Why quantum data is a distinct opportunity}
+If measurements destroy information needed for a later question, keeping information in a quantum memory can change what a learner can access. Joint processing of several copies can reveal properties unavailable to the same restricted strategy of separate measurements. This is a physical distinction, not a claim about fitting handwritten digits.
+
+ Huang and colleagues establish sample-complexity advantages and quantum experiments for specified learning tasks [B3]. In assessing such work, identify how states are prepared, what quantum memory or joint measurements are allowed, and the classical comparator's permitted access. The full experimental cost can still include preparation, calibration and processing, even when the number of required copies improves.
+\subsection{Sampling, generative models and future algorithms}
+A quantum Born machine samples bit strings with probabilities given by squared circuit amplitudes. A quantum Boltzmann model uses a quantum statistical model, with state preparation and expectation estimation as important difficulties. These approaches aim to model distributions, while a discriminative classifier predicts labels. Their losses and evaluation metrics need not be the same.
+
+ Future error-corrected algorithms may help selected learning or linear-algebra subproblems. A useful analysis states the input access, condition number, precision, readout requirements and total logical resources. A difficult-to-sample distribution is not necessarily useful data, and a fast quantum subroutine is not automatically a faster learning pipeline. These topics are extensions; this first course implements kernels and variational classifiers rather than claiming a complete survey of all QML models.
+\begin{quote}\color{teal}\textbf{Keep this idea:} Quantum data may offer a different access advantage; image QML must pay for encoding.\end{quote}
+\subsection*{Check your understanding}
+\textbf{Exercise 6.1.} Why should a quantum-state phase-recognition result not be advertised as faster MNIST classification?\par\vspace{3mm}
+\textbf{Exercise 6.2.} How many preparations does a fixed quanvolutional feature map require for 100 images, 196 patches and 512 shots per patch?\par\vspace{3mm}
+\textbf{Exercise 6.3.} A circuit generates samples that are hard to reproduce classically. Does it generate useful training data?\par\vspace{3mm}
+\subsection*{Teaching connections}
+\href{https://github.com/CompPhysics/QuantumComputingMachineLearning/blob/47cd489e91ada5accc586586ad5894086131045f/doc/src/week15/Backup/qnn.do.txt}{FYS5419: trainable circuits and quantum neural networks}\par
+\href{https://github.com/CompPhysics/QuantumComputingMachineLearning/blob/47cd489e91ada5accc586586ad5894086131045f/doc/src/week15/programs/qnn_vs_nn.py}{FYS5419: explicit-gate QNN versus classical NN example}\par
+Research connections: B3, B4, B7. See the annotated evidence list.
+\clearpage\section{Where we stand: evidence and limitations}
+\textit{Read the claim, the comparator and the accounting together.}\par
+\subsection*{Learning outcomes}
+\begin{itemize}
+\item Distinguish proofs, simulations, hardware demonstrations and practical advantage.
+\item Interpret the course's measured results without overclaiming.
+\item Ask what evidence could change a classical-first decision.
+\end{itemize}
+\subsection{Four kinds of evidence}
+A theorem proves a statement under assumptions. A simulation checks a model at accessible sizes using classical computation. A hardware experiment shows what a physical device accomplished under specified conditions. A practical advantage requires a useful task and a credible total-cost comparison against strong alternatives. One project can contribute several of these, but they are not interchangeable.
+
+ This edition uses selected primary research checked on 2 December 2026. It is a dated teaching snapshot rather than an exhaustive literature review. The defensible conclusion for ordinary image tasks is that classical ML remains the practical default; it is not a claim that every possible quantum learning advantage has been ruled out.
+\subsection{Two useful contemporary cases}
+A recent theoretical result gives a separation for specified learning problems in a quantum statistical-query framework [B7]. The quantum access assumptions belong to the result; the theorem does not establish a speedup for reading an ordinary image file and training a classifier.
+
+ A 2026 MedMNIST study performs classical training followed by inference on quantum hardware using compressed image inputs [B8]. It demonstrates a feasible workflow, while its small circuits and parameter-count comparisons do not establish an end-to-end speedup. These examples motivate different research questions and should be discussed without merging them into a general claim that quantum computers now outperform CNNs.
+\subsection{Read the results supplied with this course}
+The results page records actual runs of the included programs. First inspect the ten-class CNN table. Then inspect the matched binary experiment, keeping its different task and data budget in view. All feature-based methods use the same fitted PCA representation. The binary CNN uses the same sample identities but retains the original pixels.
+
+ Kernel models select among nine configurations. Neural models use fixed budgets and validation checkpoint selection, with three initialisations. The reported seed standard deviation is not a confidence interval over fresh datasets. Test errors are paired because the models see the same test images. No claim about small differences should ignore this pairing, selection budget or limited sample size.
+\subsection{What would make the next experiment convincing?}
+Start with a useful output, a strong classical baseline and a predeclared metric. Give all models an honest opportunity to be tuned. Include a classical replacement for the quantum component and a version without entanglers where meaningful. Track total training and prediction costs, including preprocessing, data loading, repetitions and device access.
+
+ Repeat promising results across data splits and tasks, inspect failure modes, and test on hardware when the claim depends on hardware performance. Include uncertainty and negative results. A small simulation may justify further research because it exposes an interesting representation, but deployment should require evidence on the application's actual inputs, accuracy requirements and operating budget.
+\begin{quote}\color{teal}\textbf{Keep this idea:} Ask what was demonstrated, under which assumptions, and compared with what.\end{quote}
+\subsection*{Check your understanding}
+\textbf{Exercise 7.1.} A paper reports an accuracy gain on a simulated four-qubit model. Which claim is supported?\par\vspace{3mm}
+\textbf{Exercise 7.2.} Why can training a quantum circuit on a classical simulator and testing it on hardware be useful without showing a speedup?\par\vspace{3mm}
+\textbf{Exercise 7.3.} A new result is better than the course's benchmark. Should the course conclusion be ignored?\par\vspace{3mm}
+\subsection*{Teaching connections}
+\href{https://github.com/CompPhysics/QuantumComputingMachineLearning/blob/47cd489e91ada5accc586586ad5894086131045f/doc/src/week13/week13.do.txt}{FYS5419: support vector machines and quantum kernels, week 13}\par
+\href{https://github.com/CompPhysics/QuantumComputingMachineLearning/blob/47cd489e91ada5accc586586ad5894086131045f/doc/src/week15/Backup/qnn.do.txt}{FYS5419: trainable circuits and quantum neural networks}\par
+Research connections: B1, B7, B8. See the annotated evidence list.
+\clearpage\section{A practical decision and a research plan}
+\textit{Turn curiosity into a testable, proportionate next step.}\par
+\subsection*{Learning outcomes}
+\begin{itemize}
+\item Choose between a classical solution, a small QML study and a longer research effort.
+\item Define a reproducible benchmark and a stopping rule.
+\item Explain the promise and the present limits to a non-specialist colleague.
+\end{itemize}
+\subsection{Begin with the application}
+Write the output that matters: a predicted digit, a property of a quantum state, a sampled distribution or an experimental parameter. State how an error affects the application. Accuracy may be insufficient when errors have unequal consequences; sensitivity, calibration, latency or sample cost can be more important.
+
+ Identify the strongest affordable established method and implement it first. For classical images this usually means retaining a competent classical pipeline while testing new components separately. For quantum experimental data, the baseline may instead be a measurement protocol plus a classical estimator. Defining that baseline makes the possible quantum resource clearer.
+\subsection{Design a minimal informative experiment}
+Choose a dataset size that the proposed model can actually process and document any reduction. Fix independent training, validation and test partitions. Learn preprocessing on training data only. Define a tuning budget and specify which component is quantum. Save split indices, versions, configurations, predictions and timing boundaries.
+
+ A good first experiment asks one narrow question. For example: after holding the four-feature representation fixed, does changing the similarity improve generalisation enough to justify its estimation cost? Another asks whether a quantum-state protocol reduces the number of copies needed for a defined property. These questions lead to interpretable evidence even when the answer is negative.
+\subsection{Set a decision rule before seeing the score}
+Specify what result justifies more work. An organisation might require a statistically credible accuracy gain at unchanged latency, or a reduction in physical measurements at fixed error. Set a resource ceiling and identify the most uncertain assumption. If data encoding already exceeds the available budget, a small improvement in an internal model metric may not be relevant.
+
+ A stopping rule protects against endless tuning on a convenient benchmark. Stop, revise or move to a different task when the classical replacement performs equally well, the gain disappears across splits, or the required hardware resources exceed the agreed scope. Continuing research can still be worthwhile when a principled mechanism and a tractable unanswered question remain.
+\subsection{Explain the promise without the hype}
+A balanced explanation has three parts. First, quantum computation changes the representations, sampling and measurements available to a learning system. Second, useful gains require task structure and resource assumptions; quantum data provides particularly distinct opportunities. Third, ordinary classical ML remains the main practical option for tasks such as MNIST image recognition, and today's small QML demonstrations should be interpreted within their scope.
+
+ Participants finish with a one-page feasibility brief and a short explanation to a colleague. The aim is neither to sell every task as quantum nor to dismiss the field. It is to recognise when a new result answers a meaningful question and what experiment would make the next decision better informed.
+\begin{quote}\color{teal}\textbf{Keep this idea:} Keep the claim proportional to the evidence and make the next test concrete.\end{quote}
+\subsection*{Check your understanding}
+\textbf{Exercise 8.1.} Draft a one-sentence hypothesis for the four-feature MNIST experiment.\par\vspace{3mm}
+\textbf{Exercise 8.2.} Name one reason to continue QML research even if the CNN wins the supplied MNIST exercise.\par\vspace{3mm}
+\textbf{Exercise 8.3.} Write a stopping rule for a three-week exploratory project.\par\vspace{3mm}
+\subsection*{Teaching connections}
+\href{https://github.com/CompPhysics/AdvancedMachineLearning/blob/d4dc0e7df34acfc38bc94a022dd4164fa89accc6/doc/src/week5/week5.do.txt}{FYS5429: CNNs, MNIST and PyTorch, week 5}\par
+\href{https://github.com/CompPhysics/QuantumComputingMachineLearning/blob/47cd489e91ada5accc586586ad5894086131045f/doc/src/week13/week13.do.txt}{FYS5419: support vector machines and quantum kernels, week 13}\par
+\href{https://github.com/CompPhysics/QuantumComputingMachineLearning/blob/47cd489e91ada5accc586586ad5894086131045f/doc/src/week15/Backup/qnn.do.txt}{FYS5419: trainable circuits and quantum neural networks}\par
+Research connections: B1, B2, B3. See the annotated evidence list.
+\clearpage\section{Measured experiment report}
+The ten-class and binary results answer different questions. Their accuracy values must not be treated as a single leaderboard. Seed standard deviations describe initialisation variability on one split, not confidence intervals over new datasets.
+\subsection{Ten-class CNN}
+Mean test accuracy 97.88\%; seed standard deviation 0.11 pp. 50,000 training, 10,000 validation and 10,000 test images; five epochs; 26,698 parameters. All runs used a CPU.
+\begin{center}\begin{tabular}{rrrrr}\toprule Seed & Test accuracy & Best epoch & Fit + validation & Test time\\\midrule
+17 & 97.88\% & 5 & 50.0 s & 0.38 s\\
+29 & 97.99\% & 5 & 50.0 s & 0.38 s\\
+43 & 97.78\% & 5 & 49.8 s & 0.39 s\\
+\bottomrule\end{tabular}\end{center}
+\subsection{Matched binary comparison}
+600 training, 200 validation and 1,000 test images. Every partition is balanced. Feature models share four training-fitted PCA angles; the binary CNN keeps the raw pixels.
+\begin{longtable}{@{}p{54mm}p{25mm}p{71mm}@{}}\toprule Model & Accuracy & Variation / representation\\\midrule
+linear & 86.30\% & One fitted SVM; four features\\
+rbf & 86.60\% & One fitted SVM; four features\\
+product kernel & 87.20\% & One fitted SVM; four features\\
+entangled kernel & 87.00\% & One fitted SVM; four features\\
+MLP (4 features) & 86.30\% & Seed SD 0.72 pp; four features\\
+VQC (entangled) & 66.60\% & Seed SD 1.78 pp; four features\\
+VQC (no entanglers) & 56.37\% & Seed SD 0.06 pp; four features\\
+CNN (600 binary images) & 96.87\% & Seed SD 0.21 pp; raw pixels\\
+\bottomrule\end{longtable}
+\begin{center}\includegraphics[width=.90\linewidth]{matched-results.pdf}\par\small Measured binary-task results. These are not ten-class scores.\end{center}
+The product, entangled and RBF kernels have similar accuracy on this split, separated by only a few test images. The best of these three is the product kernel, which has an explicit classical formula. The small VQCs use constrained teaching architectures and fixed budgets; this is not a best-achievable-QML benchmark. No runtime or accuracy quantum advantage follows from these results.\par
+\subsection{Shots and readout}
+The trained entangled VQC for the first predeclared seed is fixed. Joint four-bit outcomes are sampled, with independent readout flips on each bit. All Z expectations use the same outcomes. Each setting is repeated 30 times. No gate noise, training noise, mitigation or hardware execution is included.
+\begin{center}\includegraphics[width=.90\linewidth]{shots-readout.pdf}\par\small Error bars show sampling-run standard deviations, not training or dataset uncertainty.\end{center}
+\subsection{Reproducibility and limits}
+The accompanying results.json records versions, all configurations, validation histories, predictions and timings. The small NPZ contains the image subsets, original split indices, PCA parameters and transformed inputs. CPU timings omit installation and data acquisition; they cannot be used as QPU timings. Seeds share one split and do not establish uncertainty across datasets.
+\clearpage\section{Feasibility capstone}
+\begin{itemize}
+\item Define the input, desired output and useful metric.
+\item Name a competitive classical or measurement-protocol baseline.
+\item Specify the quantum component and its proposed mechanism.
+\item Fix splits, preprocessing and a fair model-selection budget.
+\item Estimate total resources and state what the estimate excludes.
+\item Give a success criterion, a stopping rule and the next uncertainty to resolve.
+\end{itemize}
+Day 1: draft the task and baseline. Day 2: present the brief, challenge another group, and revise. Use the five-part formative rubric in the instructor guide.
+\clearpage\section{Worked answers}
+\subsection*{Module 1}
+\textbf{1.1} It has demonstrated classical learning applied to quantum technology. Any benefit should be compared with alternative calibration methods; the task does not by itself show that quantum computation improves machine learning.\par
+\textbf{1.2} Training examples, optimisation steps, circuit depth, shots, preprocessing, hardware time, classical work, inference volume and accuracy at the required operating point. Parameter count alone omits most of this cost.\par
+\textbf{1.3} Their labels, sample sizes and representations differ. Accuracy on an easier binary task cannot be presented as a direct improvement over ten-class recognition.\par
+\subsection*{Module 2}
+\textbf{2.1} There are 8 times (1 times 3 times 3 + 1) = 80 parameters. Their reuse at different spatial positions does not create new trainable coefficients.\par
+\textbf{2.2} The test labels then influence the choice of model. Repeated selection makes the reported test score optimistic. Use a validation set for that choice and reserve the test set for final evaluation.\par
+\textbf{2.3} No. Seed variation is only one source of uncertainty. Inspect paired errors, sample size, repeated data splits or external datasets, and the effects of any hyperparameter search. The course reports this limited evidence without a universal significance claim.\par
+\subsection*{Module 3}
+\textbf{3.1} The state-preparation algorithm, data-access assumptions and number of preparations. Ten qubits describe the capacity of the normalised amplitude representation, not the cost of building it from arbitrary pixel values.\par
+\textbf{3.2} The test distribution would then influence the representation. Fit every learned preprocessing operation using the training subset only; apply the fitted transformation unchanged to validation and test data.\par
+\textbf{3.3} It is cos squared of (a-b)/2. For independent wires the fidelity kernel is the product of these factors, giving a directly computable classical formula.\par
+\subsection*{Module 4}
+\textbf{4.1} There are 100 times 99 divided by 2 = 4,950 pairs, hence 2,534,400 preparations. This omits validation, inference and other overheads.\par
+\textbf{4.2} No. Its similarity must align with the labels and generalise from the available examples. A difficult kernel can be uninformative, concentrated or poorly conditioned.\par
+\textbf{4.3} Paired predictions and uncertainty, validation choices, more splits, the classical cost of each kernel, and whether the entangler changes the kernel algebraically. Do not conclude either universal usefulness or universal uselessness of entanglement.\par
+\subsection*{Module 5}
+\textbf{5.1} 2 times 12 times 32 times 1,024 = 786,432 shots. This counts the two shifted evaluations for each circuit parameter and example, assuming one measurement setting. It excludes an unshifted forward pass, validation, readout-head work and mitigation.\par
+\textbf{5.2} Generally no. The simple rule concerns an expectation with the stated generator spectrum. A nonlinear loss of that expectation requires the derivative of the loss with respect to the expectation.\par
+\textbf{5.3} Replace the quantum head with an appropriately tuned classical nonlinear head while keeping the feature extractor, data splits and training opportunities comparable. Also compare against the original full CNN.\par
+\subsection*{Module 6}
+\textbf{6.1} The inputs, access model and desired outputs are different. Quantum phase recognition can act directly on a physical quantum state, whereas MNIST begins with classical pixels that must be encoded.\par
+\textbf{6.2} 100 times 196 times 512 = 10,035,200 preparations, assuming one measurement setting and no repeated training of the map. This omits readout and scheduling overhead.\par
+\textbf{6.3} Not necessarily. Its distribution must match or otherwise help the target task. Assess fidelity, diversity, coverage, downstream utility and total sampling cost against classical generative models.\par
+\subsection*{Module 7}
+\textbf{7.1} At most, a prediction improvement for the reported model and benchmark protocol. It does not establish a hardware runtime advantage, and its strength depends on the baselines, tuning, uncertainty and reproducibility.\par
+\textbf{7.2} It tests whether a trained model survives device execution and reveals noise effects. The training cost remains classical, and a successful demonstration need not beat a classical system on total cost.\par
+\textbf{7.3} Examine whether it changes the task-relevant evidence: input access, comparator, metric, uncertainty and total resources. Update the dated snapshot when justified; neither dismiss the result by default nor generalise beyond its conditions.\par
+\subsection*{Module 8}
+\textbf{8.1} Example: On a fixed 3-versus-8 split, the entangled fidelity kernel improves held-out balanced accuracy over both an RBF kernel and its product-state ablation under a stated selection budget. Separately estimate whether the improvement warrants the overlap-estimation cost.\par
+\textbf{8.2} MNIST does not cover all learning tasks. Quantum-data access, structured scientific problems, new encodings or fault-tolerant algorithms may offer different opportunities. The next study must specify which opportunity it tests.\par
+\textbf{8.3} Example: stop this model family if its improvement is inconsistent across predeclared splits or disappears when the quantum component is replaced by a tuned classical model; record the result and revisit only when the mechanism or resource assumptions change.\par
+\clearpage\section{Glossary}
+\textbf{Ablation} Remove or replace a component to test what it contributes.\par
+\textbf{Amplitude} A complex state coefficient; its squared magnitude gives a basis-measurement probability.\par
+\textbf{Ansatz} A chosen family of parameterised trial circuits or states.\par
+\textbf{Balanced accuracy} The mean recall over classes; useful when class frequencies differ.\par
+\textbf{Barren plateau} A setting where useful gradient information becomes extremely difficult to resolve as the system grows.\par
+\textbf{Encoding} The map from data to quantum state preparation or gate parameters.\par
+\textbf{Entanglement} Joint quantum structure that cannot be expressed as independent subsystem states or their classical mixtures.\par
+\textbf{Fidelity kernel} The squared overlap of pure encoded states, used as a similarity.\par
+\textbf{Generalisation} Prediction on new examples rather than merely fitting training examples.\par
+\textbf{Inductive bias} An assumption about the task encoded in a model or learning procedure.\par
+\textbf{Logit} An unconstrained class score before converting scores to probabilities.\par
+\textbf{PCA} A fitted linear projection onto directions of high training-data variance.\par
+\textbf{Parameter shift} A differentiation identity using shifted circuit expectations under stated generator assumptions.\par
+\textbf{Quantum data} Quantum states or processes supplied as physical inputs, rather than only classical descriptions.\par
+\textbf{Shot} One preparation, circuit execution and measurement sample.\par
+\textbf{State-vector simulation} Classical numerical evolution of all pure-state amplitudes; it is not QPU execution.\par
+\textbf{Validation set} Held-out data used for choosing settings or checkpoints.\par
+\textbf{Test set} Data reserved for final assessment after all stated choices are made.\par
+\clearpage\section{Evidence snapshot and further reading}
+Selected primary sources checked on 2 December 2026. This is a teaching snapshot, not an exhaustive review.
+\subsection*{B1}
+Bowles, Ahmed \& Schuld (2024). Better than classical? The subtle art of benchmarking quantum machine learning models.\par
+Simulation benchmark. Classical models generally won on the small tasks studied; removing entanglement could help. This tests those model/task choices, not every possible quantum learner.\par\href{https://arxiv.org/abs/2403.07059}{Read the source}\par
+\subsection*{B2}
+Huang et al. (2021). Power of data in quantum machine learning.\par
+Theory and simulations. Learning from examples can make classically difficult computations easier to predict. Constructed advantages depend on the task, representation and comparison.\par\href{https://arxiv.org/abs/2011.01938}{Read the source}\par
+\subsection*{B3}
+Huang et al. (2022). Quantum advantage in learning from experiments.\par
+Theory and quantum experiments establish advantages for specified quantum-data learning tasks. Quantum access and the permitted measurements matter; this is not an MNIST speedup.\par\href{https://arxiv.org/abs/2112.00778}{Read the source}\par
+\subsection*{B4}
+Cong, Choi \& Lukin (2019). Quantum convolutional neural networks.\par
+A structured quantum circuit model demonstrated for quantum phases and error correction. Its convolution and pooling act on quantum states, not ordinary image arrays.\par\href{https://arxiv.org/abs/1810.03787}{Read the source}\par
+\subsection*{B5}
+McClean et al. (2018). Barren plateaus in quantum neural network training landscapes.\par
+Certain sufficiently random circuit families have exponentially suppressed gradient information. The assumptions matter; the result is not a claim that every small circuit is untrainable.\par\href{https://arxiv.org/abs/1803.11173}{Read the source}\par
+\subsection*{B6}
+Schuld (2021). Supervised quantum machine learning models are kernel methods.\par
+The kernel viewpoint clarifies the role of a fixed quantum feature map. Training and generalisation claims require the paper's assumptions; learned encodings need separate analysis.\par\href{https://arxiv.org/abs/2101.11020}{Read the source}\par
+\subsection*{B7}
+Lewis, Gilboa \& McClean (published 2025; Nature Communications 17, 1341, 2026). Quantum advantage for learning shallow neural networks with natural data distributions.\par
+A theoretical separation in a quantum statistical-query access model for specified functions and distributions. It is not a demonstrated speedup for ordinary stored images.\par\href{https://www.nature.com/articles/s41467-025-68097-2}{Read the source}\par
+\subsection*{B8}
+Singh, Jin \& Merz Jr. (2026). Benchmarking MedMNIST dataset on real quantum hardware.\par
+Classical training followed by hardware inference with small circuits illustrates feasibility on compressed medical-image inputs. Parameter counts and accuracy do not establish an end-to-end computational advantage.\par\href{https://doi.org/10.1038/s41598-026-35605-3}{Read the source}\par
+\subsection*{D1}
+LeCun, Cortes \& Burges. MNIST handwritten-digit database; dataset description.\par
+60,000 training and 10,000 test images, each 28 by 28 pixels. The course uses the standard dataset, not the smaller scikit-learn digits dataset.\par\href{https://www.tensorflow.org/datasets/catalog/mnist}{Read the source}\par
+\end{document}

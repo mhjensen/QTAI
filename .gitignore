@@ -6,3 +6,11 @@ doc/web/courses/quantum-introduction/downloads/*.nav
 doc/web/courses/quantum-introduction/downloads/*.out
 doc/web/courses/quantum-introduction/downloads/*.snm
 doc/web/courses/quantum-introduction/downloads/*.toc
+
+# Generated course-4 LaTeX intermediates
+doc/web/courses/exploring-qml/downloads/*.aux
+doc/web/courses/exploring-qml/downloads/*.log
+doc/web/courses/exploring-qml/downloads/*.nav
+doc/web/courses/exploring-qml/downloads/*.out
+doc/web/courses/exploring-qml/downloads/*.snm
+doc/web/courses/exploring-qml/downloads/*.toc
