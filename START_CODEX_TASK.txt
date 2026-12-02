@@ -1,0 +1,9 @@
+Continue the prepared QTAI course integration in this working folder: /Users/mhjensen/PublicationsCV/QTAI.
+
+The user wants the course files placed in the original website repository and made easy to find, so they can upload/push to GitHub themselves when ready. Do not push or publish automatically.
+
+The complete verified update is available at /Users/mhjensen/PublicationsCV/Files/QTAI-Delivery/UPLOAD/ and as /Users/mhjensen/PublicationsCV/Files/QTAI-course-update.patch. The source working copy is /Users/mhjensen/PublicationsCV/Files/QTAI-course-work, branch add-quantum-introduction-course, commit 6bc0b5b. The material includes six lesson pages, 20-page workbook, 39 slides, four browser labs, 17 exercises/answers, and an executed NumPy notebook.
+
+Read applicable AGENTS.md instructions and inspect current git status before editing. Preserve unrelated changes. On 2 December the original repository had an uncommitted edit to root index.html: it was a copy of the nested course overview with broken relative paths. Before correcting it, verify its current contents and retain a backup. The delivery already contains an exact backup from that date. The intended root page redirects to doc/web/index.html; the course overview belongs in doc/web/courses/quantum-introduction/index.html.
+
+Integrate the course update without replacing the whole doc directory or altering the existing GitHub Pages workflow. Make sure the first company-course entry links to the new course and all lessons, assets and downloads work with the /QTAI/ base path. Run tools/verify_quantum_course.py and do browser QA if the task's permissions permit it. Leave the changes locally ready for the user to review and upload. Return clickable local file links and a clear path the user can open in Finder.
