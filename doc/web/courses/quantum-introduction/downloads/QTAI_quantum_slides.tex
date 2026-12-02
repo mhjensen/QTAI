@@ -1,0 +1,332 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern,amsmath,amssymb,tikz}
+\definecolor{qtai}{HTML}{15343D}\definecolor{accent}{HTML}{216963}
+\setbeamercolor{normal text}{fg=qtai,bg=white}\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=white,bg=qtai}\setbeamercolor{title}{fg=qtai}
+\setbeamerfont{frametitle}{size=\Large}\setbeamertemplate{navigation symbols}{}
+\setbeamerfont{itemize/enumerate body}{size=\large}
+\setbeamertemplate{footline}{\hspace{5mm}\scriptsize QTAI | Introduction to quantum technologies\hfill\insertframenumber\hspace{5mm}\vspace{3mm}}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\title{A clear introduction to quantum technologies}
+\subtitle{Understand the ideas. Test the assumptions.}
+\author{Morten Hjorth-Jensen | QTAI}
+\date{1 December 2026}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{The day ahead}
+\begin{enumerate}\item The technology landscape\item Qubits, measurement and interference\item Two qubits and entanglement\item Computing and hybrid algorithms\item Quantum sensing\item Noise, hardware and your next step\end{enumerate}
+\end{frame}
+\section{What quantum technologies are for}
+\begin{frame}{Begin with the question}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item What output do we need?
+\item What accuracy, time and cost would make it useful?
+\item Which established method must it improve on?
+\end{itemize}
+\end{frame}
+\begin{frame}{One family, different jobs}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Computing: process information.
+\item Simulation: study a model quantum system.
+\item Sensing: estimate a physical quantity.
+\item Communication: transfer states or distribute a resource.
+\end{itemize}
+\end{frame}
+\begin{frame}{Three concepts for the day}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Superposition: amplitudes relative to a basis.
+\item Interference: phase differences change probabilities.
+\item Entanglement: a property of the joint state.
+\end{itemize}
+\end{frame}
+\begin{frame}{Large state space, limited readout}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item A general n-qubit pure state has 2\textasciicircum{}n amplitudes.
+\item One computational-basis measurement returns n bits.
+\item Structured states can be tractable classically.
+\item Advantage needs an efficient algorithm and a fair comparison.
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss the claim}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item "More qubits means our optimisation is faster."
+\item Name the missing algorithm, accuracy and baseline.
+\item Separate principle, demonstration, prototype and operational use.
+\end{itemize}
+\end{frame}
+\section{Qubits, measurement and interference}
+\begin{frame}{A qubit and its measurement}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item $|0\rangle$ and $|1\rangle$ label a chosen basis.
+\item Amplitudes have magnitude and phase.
+\item Squared magnitudes give measurement probabilities.
+\end{itemize}
+\end{frame}
+\begin{frame}{Prepare, operate, measure, repeat}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item One shot is one complete repetition.
+\item 300 ones in 400 shots estimates P(1) = 0.75.
+\item Sampling standard error is about 0.022.
+\item Four times as many shots roughly halves sampling error.
+\end{itemize}
+\end{frame}
+\begin{frame}{Superposition versus a mixture}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Both can look 50:50 in one basis.
+\item A coherent plus state has a definite relative phase.
+\item A Hadamard before readout distinguishes the two preparations.
+\end{itemize}
+\end{frame}
+\begin{frame}{The simplest interferometer}
+\begin{columns}\begin{column}{.55\textwidth}\begin{itemize}\setlength{\itemsep}{.65em}
+\item Prepare $|0\rangle$; apply H; add relative phase; apply H.
+\item P(1) = sin\textasciicircum{}2(phi/2) for the ideal sequence.
+\item Global phase is unobservable; relative phase can matter.
+\end{itemize}
+\end{column}\begin{column}{.42\textwidth}\centering\begin{tikzpicture}[x=.7cm,y=2.0cm]
+\draw[->] (0,0)--(6.8,0) node[right] {$\phi$};\draw[->] (0,0)--(0,1.2) node[above] {$P(1)$};
+\draw[accent,very thick] plot coordinates {(0.000,0.0000) (0.050,0.0006) (0.100,0.0025) (0.150,0.0056) (0.200,0.0100) (0.250,0.0155) (0.300,0.0223) (0.350,0.0303) (0.400,0.0395) (0.450,0.0498) (0.500,0.0612) (0.550,0.0737) (0.600,0.0873) (0.650,0.1020) (0.700,0.1176) (0.750,0.1342) (0.800,0.1516) (0.850,0.1700) (0.900,0.1892) (0.950,0.2092) (1.000,0.2298) (1.050,0.2512) (1.100,0.2732) (1.150,0.2958) (1.200,0.3188) (1.250,0.3423) (1.300,0.3663) (1.350,0.3905) (1.400,0.4150) (1.450,0.4397) (1.500,0.4646) (1.550,0.4896) (1.600,0.5146) (1.650,0.5396) (1.700,0.5644) (1.750,0.5891) (1.800,0.6136) (1.850,0.6378) (1.900,0.6616) (1.950,0.6851) (2.000,0.7081) (2.050,0.7305) (2.100,0.7524) (2.150,0.7737) (2.200,0.7943) (2.250,0.8141) (2.300,0.8331) (2.350,0.8514) (2.400,0.8687) (2.450,0.8851) (2.500,0.9006) (2.550,0.9150) (2.600,0.9284) (2.650,0.9408) (2.700,0.9520) (2.750,0.9622) (2.800,0.9711) (2.850,0.9789) (2.900,0.9855) (2.950,0.9909) (3.000,0.9950) (3.050,0.9979) (3.100,0.9996) (3.150,1.0000) (3.200,0.9991) (3.250,0.9971) (3.300,0.9937) (3.350,0.9892) (3.400,0.9834) (3.450,0.9764) (3.500,0.9682) (3.550,0.9589) (3.600,0.9484) (3.650,0.9368) (3.700,0.9241) (3.750,0.9103) (3.800,0.8955) (3.850,0.8797) (3.900,0.8630) (3.950,0.8453) (4.000,0.8268) (4.050,0.8075) (4.100,0.7874) (4.150,0.7666) (4.200,0.7451) (4.250,0.7230) (4.300,0.7004) (4.350,0.6773) (4.400,0.6537) (4.450,0.6297) (4.500,0.6054) (4.550,0.5808) (4.600,0.5561) (4.650,0.5312) (4.700,0.5062) (4.750,0.4812) (4.800,0.4563) (4.850,0.4314) (4.900,0.4067) (4.950,0.3823) (5.000,0.3582) (5.050,0.3344) (5.100,0.3110) (5.150,0.2881) (5.200,0.2657) (5.250,0.2440) (5.300,0.2228) (5.350,0.2024) (5.400,0.1827) (5.450,0.1637) (5.500,0.1457) (5.550,0.1285) (5.600,0.1122) (5.650,0.0969) (5.700,0.0826) (5.750,0.0694) (5.800,0.0572) (5.850,0.0462) (5.900,0.0363) (5.950,0.0275) (6.000,0.0199) (6.050,0.0135) (6.100,0.0084) (6.150,0.0044) (6.200,0.0017) (6.250,0.0003) (6.300,0.0001)};
+\node[below] at (3.1416,0){$\pi$};\node[below] at (6.2832,0){$2\pi$};\node[left] at (0,1){1};
+\end{tikzpicture}\end{column}\end{columns}\end{frame}
+\begin{frame}{Try it before explaining it}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Predict the output at phase 0, pi/2 and pi.
+\item Compare visibility one and zero.
+\item Compare 100 shots and 1000 shots.
+\end{itemize}
+\end{frame}
+\section{Two qubits and entanglement}
+\begin{frame}{Two qubits, four labels}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Use $|00\rangle$, $|01\rangle$, $|10\rangle$, $|11\rangle$.
+\item The left qubit is A; the right qubit is B.
+\item Pure product states factorise. Pure entangled states do not.
+\end{itemize}
+\end{frame}
+\begin{frame}{Create a Bell pair}
+\begin{columns}\begin{column}{.52\textwidth}\begin{itemize}\setlength{\itemsep}{.65em}
+\item Prepare $|00\rangle$.
+\item Apply H to A.
+\item Apply CNOT with A controlling B.
+\item Result: ($|00\rangle$ + $|11\rangle$)/sqrt(2).
+\end{itemize}
+\end{column}\begin{column}{.43\textwidth}\centering\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\draw (0,0)--(4.3,0);\draw (0,-1)--(4.3,-1);
+\node[left] at (0,0){$|0\rangle_A$};\node[left] at (0,-1){$|0\rangle_B$};
+\node[draw,fill=white,minimum size=7mm] at (1,0){$H$};
+\fill[accent] (2.6,0) circle (2pt);\draw[accent] (2.6,0)--(2.6,-1);
+\draw[accent] (2.6,-1) circle (0.17);\draw[accent] (2.6,-1.17)--(2.6,-0.83);
+\node at (2.1,-1.8){$\displaystyle\frac{|00\rangle+|11\rangle}{\sqrt2}$};
+\end{tikzpicture}\end{column}\end{columns}\end{frame}
+\begin{frame}{Pure together, mixed separately}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item The Bell pair is a pure joint state.
+\item Either individual qubit has state I/2.
+\item Pure is not a synonym for product.
+\item Local randomness is not itself proof of entanglement.
+\end{itemize}
+\end{frame}
+\begin{frame}{One basis is not enough}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Bell state and classical 00/11 mixture agree in Z.
+\item In X: Bell outcomes match; mixture gives four equal outcomes.
+\item A device-independent Bell test requires more than this comparison.
+\end{itemize}
+\end{frame}
+\begin{frame}{No instantaneous message}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Individual outcomes are random.
+\item Unannounced local operations do not change distant local statistics.
+\item Using shared correlations still requires a protocol and classical communication.
+\end{itemize}
+\end{frame}
+\section{Computing, simulation and hybrid algorithms}
+\begin{frame}{A circuit is a workflow}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Prepare a state.
+\item Apply controlled operations.
+\item Choose a measurement basis.
+\item Repeat enough times to estimate the output.
+\end{itemize}
+\end{frame}
+\begin{frame}{A checkable energy problem}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Hamiltonian: Z + 0.5 X.
+\item Trial state: a y-axis rotation of $|0\rangle$.
+\item E(theta) = cos(theta) + 0.5 sin(theta).
+\item Exact ground energy: -sqrt(1.25), about -1.118.
+\end{itemize}
+\end{frame}
+\begin{frame}{VQE: the hybrid loop}
+\centering\begin{tikzpicture}[thick,every node/.style={font=\small,align=center},box/.style={draw=accent,rounded corners,fill=accent!7,minimum width=3.0cm,minimum height=1.0cm}]
+\node[box] (a) at (0,0){Prepare trial state};
+\node[box] (b) at (4,0){Measure X and Z};
+\node[box] (c) at (4,-1.8){Estimate energy};
+\node[box] (d) at (0,-1.8){Update angle};
+\draw[->,accent] (a)--(b);\draw[->,accent] (b)--(c);\draw[->,accent] (c)--(d);\draw[->,accent] (d)--(a);
+\end{tikzpicture}\par\vspace{7mm}Prepare and measure on the quantum side; estimate and update classically.\end{frame}
+\begin{frame}{An upper bound, with conditions}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Exact trial-state energy is at least the ground energy.
+\item The ansatz and optimiser may prevent reaching the ground state.
+\item A finite-shot estimate can fluctuate below the bound.
+\end{itemize}
+\end{frame}
+\begin{frame}{Ask for the whole cost}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Encoding and state preparation.
+\item Measurement shots and optimisation evaluations.
+\item Noise treatment and uncertainty.
+\item A strong classical baseline at equal accuracy.
+\end{itemize}
+\end{frame}
+\section{Quantum sensing: turn phase into a signal}
+\begin{frame}{Turn an interaction into a measurement}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Prepare a superposition.
+\item Let the signal accumulate relative phase.
+\item Convert phase into a readout probability.
+\item Repeat and infer the physical quantity.
+\end{itemize}
+\end{frame}
+\begin{frame}{Ramsey sensing}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Signal phase: phi = gamma B t.
+\item Our readout gives P(1) = (1 - cos(phi))/2.
+\item A calibrated reference phase selects a useful operating point.
+\item Periodicity limits unambiguous inference.
+\end{itemize}
+\end{frame}
+\begin{frame}{Time versus contrast}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Model: C(t) = exp(-t/T2).
+\item Longer time increases phase but reduces contrast.
+\item Fixed repetitions: optimum t = T2.
+\item Fixed total time, no overhead: optimum t = T2/2.
+\end{itemize}
+\end{frame}
+\begin{frame}{A Bell-pair comparison}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item The pair acquires relative phase 2 phi.
+\item Ideal local gain: sqrt(2) over two independent probes.
+\item Compare equal qubit interrogations and repetitions.
+\item Independent dephasing reduces Bell contrast to C\textasciicircum{}2.
+\end{itemize}
+\end{frame}
+\begin{frame}{A useful sensor needs more than sensitivity}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Calibration and systematic error.
+\item Bandwidth and dynamic range.
+\item Spatial resolution and target distance.
+\item Drift, preparation time and operating environment.
+\end{itemize}
+\end{frame}
+\section{Noise, hardware and an informed next step}
+\begin{frame}{Name the source of uncertainty}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Sampling fluctuations: limited repetitions.
+\item Decoherence: unwanted environmental interactions.
+\item Gate and readout errors: imperfect operations.
+\item Drift: the experiment changes over time.
+\end{itemize}
+\end{frame}
+\begin{frame}{Compare hardware by the task}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Connectivity and gate requirements.
+\item Readout, reset, coherence and leakage.
+\item Control overhead and usable circuit depth.
+\item No universal ranking from physical-qubit count.
+\end{itemize}
+\end{frame}
+\begin{frame}{Physical versus logical}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Physical qubits implement the device.
+\item Logical qubits encode protected information.
+\item Error correction needs redundancy, checks and decoding.
+\item Error mitigation is a different strategy.
+\end{itemize}
+\end{frame}
+\begin{frame}{A claim needs a boundary}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Task family and instance sizes.
+\item Accuracy and success probability.
+\item Complete resource accounting.
+\item A credible classical or established baseline.
+\end{itemize}
+\end{frame}
+\begin{frame}{Your next experiment}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item What uncertainty would it resolve?
+\item What is the smallest useful test?
+\item What would count as success?
+\item What result would make you stop or change direction?
+\end{itemize}
+\end{frame}
+\begin{frame}{Capstone: defend a feasibility brief}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Define the output, baseline and quantum mechanism.
+\item State resources, success metric and main uncertainty.
+\item Give a go/no-go rule.
+\item 15 min draft; 10 min peer challenge; 5 min revision.
+\end{itemize}
+\end{frame}
+\begin{frame}{Three exit questions}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Why is a superposition more than an unknown classical bit?
+\item Why do matching outcomes in one basis not prove entanglement?
+\item What evidence would justify your next quantum-technology experiment?
+\end{itemize}
+\end{frame}
+\begin{frame}{Further study}
+\begin{itemize}\setlength{\itemsep}{.65em}
+\item Based on Morten Hjorth-Jensen's FYS5419 weeks 1-6 and sensing supplement.
+\item Workbook: full explanations, exercises and worked answers.
+\item Browser lab: interference, Bell correlations, VQE and sensing.
+\item Optional NumPy notebook: reproduce and extend the calculations.
+\end{itemize}
+\small\href{https://github.com/CompPhysics/QuantumComputingMachineLearning}{FYS5419 teaching repository}\par\href{https://arxiv.org/abs/1611.02427}{Degen, Reinhard and Cappellaro: Quantum sensing (2017)}
+\end{frame}
+\appendix\section{Optional mathematical reference}
+\begin{frame}{Reference: Qubits, measurement and interference}
+\small
+\[\begin{gathered}
+|\psi\rangle=\alpha|0\rangle+\beta|1\rangle,\qquad |\alpha|^2+|\beta|^2=1,\quad P(1)=|\beta|^2.
+\end{gathered}\]
+\[\begin{gathered}
+\hat p=N_1/N,\qquad \operatorname{SE}(\hat p)\simeq\sqrt{\hat p(1-\hat p)/N}.
+\end{gathered}\]
+\[\begin{gathered}
+|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2},\qquad H|+\rangle=|0\rangle.
+\end{gathered}\]
+\[\begin{gathered}
+P(1)=\sin^2(\phi/2)=\frac{1-\cos\phi}{2}.
+\end{gathered}\]
+\end{frame}
+\begin{frame}{Reference: Two qubits and entanglement}
+\small
+\[\begin{gathered}
+|\Phi^+\rangle=\frac{|00\rangle+|11\rangle}{\sqrt2},\qquad \rho_A=\rho_B=I/2.
+\end{gathered}\]
+\end{frame}
+\begin{frame}{Reference: Computing, simulation and hybrid algorithms}
+\small
+\[\begin{gathered}
+\mathcal H=Z+\tfrac12X,\quad |\psi(\theta)\rangle=\cos(\theta/2)|0\rangle+\sin(\theta/2)|1\rangle,\\ E(\theta)=\cos\theta+\tfrac12\sin\theta,\qquad E_0=-\sqrt{1.25}.
+\end{gathered}\]
+\[\begin{gathered}
+\langle\psi(\theta)|\mathcal H|\psi(\theta)\rangle\geq E_0.
+\end{gathered}\]
+\end{frame}
+\begin{frame}{Reference: Quantum sensing: turn phase into a signal}
+\small
+\[\begin{gathered}
+\phi=\gamma Bt,\qquad P(1)=\frac{1-\cos\phi}{2}.
+\end{gathered}\]
+\[\begin{gathered}
+P(1)=\frac{1-C\cos\phi}{2},\qquad \delta B\simeq\frac{1}{|\gamma|tC\sqrt M}.
+\end{gathered}\]
+\[\begin{gathered}
+\langle X\otimes X\rangle_{\rm Bell}=\cos(2\phi).
+\end{gathered}\]
+\end{frame}
+\end{document}

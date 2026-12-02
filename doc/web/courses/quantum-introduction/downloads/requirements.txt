@@ -1,0 +1,2 @@
+numpy>=1.21
+# To open the notebook interactively, also install jupyterlab.

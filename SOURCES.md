@@ -1,5 +1,19 @@
 # QTAI website: sources and scope
 
+## Introductory course added 1 December 2026
+
+The first course now has a complete static teaching area at
+`doc/web/courses/quantum-introduction/`, linked from its entry in the company
+course catalogue. The content adapts Morten Hjorth-Jensen's FYS5419 weeks 1–6
+and sensing supplement for a one-day, non-specialist audience. It includes
+six lessons, four model simulations, a workbook, Beamer slides, an optional
+executed NumPy notebook and an instructor guide. The detailed source map and
+corrections are recorded in the course downloads. No original FYS5419 files,
+external textbook chapters, third-party figures or student work were changed
+or republished. The new course adds no data collection or external embeds.
+
+The sections below describe the earlier company-site handover and its scope.
+
 Content research was completed on 25 October 2026. Sources support the founder's professional background and teaching topics. They do not establish a commercial customer history for QTAI.
 
 ## Company information

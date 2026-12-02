@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+doc/web/courses/quantum-introduction/downloads/*.aux
+doc/web/courses/quantum-introduction/downloads/*.log
+doc/web/courses/quantum-introduction/downloads/*.nav
+doc/web/courses/quantum-introduction/downloads/*.out
+doc/web/courses/quantum-introduction/downloads/*.snm
+doc/web/courses/quantum-introduction/downloads/*.toc
