@@ -1,0 +1,439 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs}
+\definecolor{qtai}{HTML}{15343D}\definecolor{teal}{HTML}{216963}
+\setbeamercolor{normal text}{fg=qtai,bg=white}
+\setbeamercolor{frametitle}{fg=qtai}\setbeamercolor{structure}{fg=teal}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hspace{4mm}\scriptsize QTAI / Course 3\hfill\insertframenumber\hspace{4mm}\vspace{3mm}}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\title{Quantum computing and hybrid algorithms}
+\subtitle{Materials science, quantum chemistry and QAOA optimization}
+\author{Morten Hjorth-Jensen / QTAI}\date{First iteration / 2 December 2026}
+\begin{document}\begin{frame}\titlepage\end{frame}
+\begin{frame}{Three days, two application tracks}
+\begin{itemize}
+\item Day 1: circuits, Qiskit, Microsoft QDK and Hamiltonian mappings.
+\item Day 2: VQE for H2, Hubbard and pairing models.
+\item Day 3: QAOA, financial optimization models and resources.
+\item Every application has a classical reference, an explicit convention and a measurable limitation.
+\end{itemize}
+\end{frame}
+\section{States, circuits and useful questions}
+\begin{frame}{1. States, circuits and useful questions}
+Start with a quantity you need, and a classical calculation you can trust.\medskip
+\begin{itemize}
+\item Translate a two-qubit circuit into amplitudes and measurement probabilities.
+\item Separate a state-vector calculation from an experiment with shots.
+\item Specify an energy or optimization task before choosing an algorithm.
+\end{itemize}
+\medskip\footnotesize Lab: 01\_qiskit\_qdk.ipynb
+\end{frame}
+\begin{frame}{Two application tracks, one hybrid pattern}
+\begin{itemize}
+\item In materials science the starting point is a physical model: a molecular electronic Hamiltonian, a lattice of interacting electrons, or an effective pairing interaction.
+\item This course develops both tracks on instances small enough to solve classically.
+\end{itemize}
+\end{frame}
+\begin{frame}{Amplitudes, tensor products and conventions}
+\begin{itemize}
+\item A normalized state of n qubits has 2 to the power n complex amplitudes.
+\item Use matrix multiplication and tensor products to check a small circuit before relying on a framework diagram.
+\end{itemize}
+\medskip
+\[ |\psi\rangle=\sum_x a_x|x\rangle,\qquad \sum_x|a_x|^2=1,\qquad p(x)=|a_x|^2 \]
+\end{frame}
+\begin{frame}{A Bell state is a useful diagnostic}
+\begin{itemize}
+\item Apply H to qubit 0, then a controlled X from qubit 0 to qubit 1.
+\item To distinguish coherence, also measure correlations in complementary bases.
+\end{itemize}
+\end{frame}
+\begin{frame}{What the three-day course actually tests}
+\begin{itemize}
+\item The molecular exercise uses H2 in a specified minimal orbital basis.
+\item Small exact simulations test algebra, software conventions, ansatz restrictions, and sampling statistics.
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss, calculate, check}
+Can a 00/11 histogram alone establish entanglement?
+\medskip\begin{block}{After discussion}
+No. The equal classical mixture of 00 and 11 has the same histogram. An additional basis measurement, such as XX, distinguishes that mixture from the ideal Bell state.
+\end{block}
+\end{frame}
+\section{The same calculation in Qiskit and QDK}
+\begin{frame}{2. The same calculation in Qiskit and QDK}
+Use Appendix A to move from transparent matrices to tested quantum software.\medskip
+\begin{itemize}
+\item Run Bell-state samples with Qiskit and Microsoft QDK locally.
+\item Check qubit order explicitly and convert Pauli labels correctly.
+\item Reproduce a one-qubit VQE energy in three implementations.
+\end{itemize}
+\medskip\footnotesize Lab: 01\_qiskit\_qdk.ipynb
+\end{frame}
+\begin{frame}{A small, reproducible environment}
+\begin{itemize}
+\item Extract the complete teaching package and follow its README.
+\item These lessons run on local simulators without IBM or Azure credentials.
+\end{itemize}
+\end{frame}
+\begin{frame}{Build, sample and estimate in Qiskit}
+\begin{itemize}
+\item QuantumCircuit describes a circuit.
+\item A measured circuit is passed to the sampler; an unmeasured circuit and a Pauli observable are passed to the estimator.
+\end{itemize}
+\end{frame}
+\begin{frame}{Q\# operations and safe qubit reuse}
+\begin{itemize}
+\item A Q\# operation allocates qubits with use, applies gates, and returns classical results or diagnostic events.
+\item For the exact debugging calculation, the Q\# operation calls DumpMachine and Python reads the simulator amplitudes.
+\end{itemize}
+\end{frame}
+\begin{frame}{Never infer bit order from a symmetric Bell state}
+\begin{itemize}
+\item A Bell state is unchanged by swapping its two qubits, so it cannot reveal an endian error.
+\item The shared one-qubit benchmark is H = 2I + Z + 0.2X, with an Ry angle.
+\end{itemize}
+\medskip
+\[ E(\theta)=2+\cos\theta+0.2\sin\theta,\qquad E_0=2-\sqrt{1.04} \]
+\end{frame}
+\begin{frame}{Discuss, calculate, check}
+Why is reading DumpMachine unsuitable as a hardware energy estimator?
+\medskip\begin{block}{After discussion}
+It exposes the internal state of a classical simulator. Hardware provides measurement results; an energy estimate must be assembled from observables measured over shots.
+\end{block}
+\end{frame}
+\section{From electrons and spins to qubits}
+\begin{frame}{3. From electrons and spins to qubits}
+Choose a physical model, preserve its symmetries, and account for the mapping.\medskip
+\begin{itemize}
+\item Explain the Jordan-Wigner parity string and test fermionic anticommutation.
+\item Build a Pauli Hamiltonian and identify the relevant particle-number sector.
+\item Distinguish a compact model encoding from a generic electronic-structure mapping.
+\end{itemize}
+\medskip\footnotesize Lab: 03\_many\_body.ipynb
+\end{frame}
+\begin{frame}{The approximation comes before the quantum computer}
+\begin{itemize}
+\item A molecular calculation begins with fixed nuclei, a basis of spatial orbitals, a choice of active orbitals and electrons, and one- and two-electron integrals.
+\item Our H2 fixture is generated at a bond length of 0.735 angstrom with STO-3G, zero charge, and singlet input.
+\end{itemize}
+\end{frame}
+\begin{frame}{The fermionic algebra fixes the signs}
+\begin{itemize}
+\item An occupation qubit records whether a spin orbital is empty or occupied.
+\item We use occupation 0 for empty and 1 for occupied.
+\end{itemize}
+\medskip
+\[ a_p=\left(\prod_{j<p} Z_j\right)\frac{X_p+iY_p}{2},\qquad \{a_p,a_q^\dagger\}=\delta_{pq}I \]
+\end{frame}
+\begin{frame}{A Pauli sum is both a representation and a measurement plan}
+\begin{itemize}
+\item Any Hermitian qubit Hamiltonian can be expanded in tensor products of I, X, Y and Z.
+\item Separate identity offsets from measured terms.
+\end{itemize}
+\medskip
+\[ H=\sum_\ell c_\ell P_\ell,\qquad c_\ell=2^{-n}\operatorname{Tr}(P_\ell H) \]
+\end{frame}
+\begin{frame}{Symmetries and compact encodings}
+\begin{itemize}
+\item Particle number, spin projections, or parity can restrict the physical sector.
+\item The textbook pairing exercise permits one qubit per doubly degenerate level in the seniority-zero subspace: each level is empty or contains a pair.
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss, calculate, check}
+Why can an identity contribution be removed during optimization but not when reporting energies?
+\medskip\begin{block}{After discussion}
+It does not change eigenstates or gradients. It does shift every eigenvalue. Omitting a nuclear or QUBO offset from the final number changes the quantity being compared.
+\end{block}
+\end{frame}
+\section{VQE, gradients and measurement budgets}
+\begin{frame}{4. VQE, gradients and measurement budgets}
+Optimize a physically motivated state and report the cost of estimating its energy.\medskip
+\begin{itemize}
+\item Derive the variational objective and distinguish ansatz error from optimization error.
+\item Use parameter shifts with the correct generator assumptions.
+\item Compute an energy uncertainty from independent Pauli samples.
+\end{itemize}
+\medskip\footnotesize Lab: 02\_molecular\_vqe.ipynb
+\end{frame}
+\begin{frame}{The variational loop}
+\begin{itemize}
+\item Prepare a normalized trial state U(theta)|reference>, estimate its Hamiltonian expectation, and minimize that expectation classically.
+\item An optimizer can fail even when the ansatz contains the exact state.
+\end{itemize}
+\medskip
+\[ E(\theta)=\langle\psi(\theta)|H|\psi(\theta)\rangle\ge E_0 \]
+\end{frame}
+\begin{frame}{From UCC to structured circuits}
+\begin{itemize}
+\item Unitary coupled cluster starts from an exponential of excitation minus de-excitation operators.
+\item The H2 exercise uses one double-excitation angle in a symmetry block where it can reach the exact ground state.
+\end{itemize}
+\end{frame}
+\begin{frame}{Gradients: identify the actual gate parameter}
+\begin{itemize}
+\item For a single independent parameter in exp(-i theta P/2), where P is a Pauli string, the derivative of an expectation is half the difference of two evaluations shifted by plus and minus pi/2.
+\item Do not apply this two-evaluation formula directly to an entire QAOA cost layer: its generator is a sum with more than two eigenvalues.
+\end{itemize}
+\medskip
+\[ \frac{\partial E}{\partial\theta}=\frac{E(\theta+\pi/2)-E(\theta-\pi/2)}{2} \]
+\end{frame}
+\begin{frame}{Energy uncertainty and the real workload}
+\begin{itemize}
+\item Each Pauli measurement returns +1 or -1.
+\item The supplied experiments optimize exact simulated expectations and sample the final state afterward.
+\end{itemize}
+\medskip
+\[ \operatorname{Var}(\widehat E)=\sum_\ell\frac{c_\ell^2(1-\langle P_\ell\rangle^2)}{S_\ell} \]
+\end{frame}
+\begin{frame}{Discuss, calculate, check}
+Can a finite-shot estimate lower than the exact ground energy violate the variational principle?
+\medskip\begin{block}{After discussion}
+The exact expectation of a normalized state cannot do so in the stated sector. A finite-sample estimator can fluctuate below it. Compare the discrepancy with sampling uncertainty and inspect any estimator bias.
+\end{block}
+\end{frame}
+\section{Quantum chemistry: an H2 calculation end to end}
+\begin{frame}{5. Quantum chemistry: an H2 calculation end to end}
+Connect molecular input, mapped integrals, a variational circuit and total energy.\medskip
+\begin{itemize}
+\item Read a molecular Hamiltonian fixture with documented units and ordering.
+\item Compare Hartree-Fock, VQE and exact diagonalization in the same basis.
+\item Identify what must change before studying a material or larger molecule.
+\end{itemize}
+\medskip\footnotesize Lab: 02\_molecular\_vqe.ipynb
+\end{frame}
+\begin{frame}{A reproducible molecular input}
+\begin{itemize}
+\item The fixture is generated with PySCF through Qiskit Nature, then mapped with Jordan-Wigner.
+\item The Python regeneration script makes the molecular specification explicit and can reproduce the fixture locally.
+\end{itemize}
+\end{frame}
+\begin{frame}{The double-excitation state}
+\begin{itemize}
+\item In this minimal-basis, inversion-symmetric example, the relevant ground state lies in the span of the Hartree-Fock determinant 1010 and the doubly excited determinant 0101.
+\item A normalized superposition of two determinants is easy to simulate, but state preparation must also be realizable by gates.
+\end{itemize}
+\medskip
+\[ |\psi(\theta)\rangle=\cos\theta\,|1010\rangle+\sin\theta\,|0101\rangle \]
+\end{frame}
+\begin{frame}{Three energies that must be named}
+\begin{itemize}
+\item The electronic energy is the expectation of the electronic Hamiltonian.
+\item The measured-results page shows the actual reference, VQE result, correlation-energy recovery and objective history.
+\end{itemize}
+\medskip
+\[ E_{\mathrm{total}}=E_{\mathrm{electronic}}+E_{\mathrm{nuclear}},\qquad E_{\mathrm{corr}}=E_{\mathrm{exact}}-E_{\mathrm{HF}} \]
+\end{frame}
+\begin{frame}{From a molecule to a materials question}
+\begin{itemize}
+\item A larger problem needs a defensible choice of geometry, orbital basis, active space, embedding or periodic treatment, and observables.
+\item Compare against appropriate classical methods: Hartree-Fock is a starting point, while coupled cluster, selected configuration interaction, tensor networks, or quantum Monte Carlo may be more relevant competitors depending on the system.
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss, calculate, check}
+Does exact recovery of the H2/STO-3G reference establish a scalable chemistry advantage?
+\medskip\begin{block}{After discussion}
+No. It validates this small mapped model and circuit. Larger systems need a more expressive ansatz, many more measurements and comparison with strong classical solvers, as well as control of basis and active-space errors.
+\end{block}
+\end{frame}
+\section{Correlations in Hubbard and pairing models}
+\begin{frame}{6. Correlations in Hubbard and pairing models}
+Use conservation laws and exact limits to test the physics of a variational state.\medskip
+\begin{itemize}
+\item Build and solve the half-filled Hubbard dimer with explicit fermionic signs.
+\item Reproduce the textbook four-level pairing reference.
+\item Interpret a nonzero VQE residual without confusing it with particle-number leakage.
+\end{itemize}
+\medskip\footnotesize Lab: 03\_many\_body.ipynb
+\end{frame}
+\begin{frame}{The Hubbard dimer as a materials model}
+\begin{itemize}
+\item The Hubbard Hamiltonian balances hopping between sites against an on-site repulsion between opposite spins.
+\item The code builds the hopping with Jordan-Wigner creation and annihilation matrices.
+\end{itemize}
+\medskip
+\[ H=-t\sum_\sigma(a^\dagger_{0\sigma}a_{1\sigma}+\mathrm{h.c.})+U\sum_i n_{i\uparrow}n_{i\downarrow},\qquad E_0=\frac{U-\sqrt{U^2+16t^2}}{2} \]
+\end{frame}
+\begin{frame}{A symmetry-adapted two-state ansatz}
+\begin{itemize}
+\item In the chosen Fock ordering the singly occupied singlet is (1001 minus 0110)/sqrt(2), and the symmetric doublon state is (1100 plus 0011)/sqrt(2).
+\item This very small ansatz succeeds because we have solved a substantial part of the physics first.
+\end{itemize}
+\end{frame}
+\begin{frame}{The pairing model and its normalization}
+\begin{itemize}
+\item Follow the textbook convention H = 2 sum epsilon-p n-p minus (g/2) sum P-p-dagger P-q.
+\item The compact Pauli Hamiltonian contains diagonal I-Z terms and XX+YY exchange terms.
+\end{itemize}
+\medskip
+\[ H=\sum_p(\epsilon_p-g/4)(I-Z_p)-\frac{g}{4}\sum_{p<q}(X_pX_q+Y_pY_q) \]
+\end{frame}
+\begin{frame}{A useful failure: a restricted circuit leaves a gap}
+\begin{itemize}
+\item Starting from pair occupancy 1100, the circuit applies four real exchange rotations linking initially filled and empty levels.
+\item Use this residual as a diagnostic rather than hiding it by rounding.
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss, calculate, check}
+Why is a VQE result from the full register not necessarily a valid pairing reference?
+\medskip\begin{block}{After discussion}
+The physical problem fixes two pairs. The full register includes other pair numbers and may have a lower energy in another sector. Compare states and reference eigenvalues in the same sector.
+\end{block}
+\end{frame}
+\section{QUBO, Ising and QAOA}
+\begin{frame}{7. QUBO, Ising and QAOA}
+Derive the cost Hamiltonian before tuning its alternating circuit.\medskip
+\begin{itemize}
+\item Convert a symmetric QUBO matrix to an Ising Hamiltonian including its constant.
+\item Build the cost and mixer layers with a consistent minimization convention.
+\item Compare expected cost, best samples and optimal-solution probability.
+\end{itemize}
+\medskip\footnotesize Lab: 04\_qaoa\_maxcut.ipynb
+\end{frame}
+\begin{frame}{One QUBO convention, explicitly stated}
+\begin{itemize}
+\item We minimize C(x) = x-transpose Q x plus an offset, with x consisting of zeros and ones and Q symmetric.
+\item Substitute x-i = (1-z-i)/2, then replace each spin by a Z operator.
+\end{itemize}
+\medskip
+\[ J_{ij}=\frac{Q_{ij}}2\ (i<j),\quad h_i=-\frac12\sum_jQ_{ij},\quad c=c_0+\frac12\operatorname{Tr}Q+\frac12\sum_{i<j}Q_{ij} \]
+\end{frame}
+\begin{frame}{Cost then mixer, with a declared sign}
+\begin{itemize}
+\item Start in the uniform plus state.
+\item For MaxCut, cost is minus the number of cut edges.
+\end{itemize}
+\medskip
+\[ |\psi_\ell\rangle=e^{-i\beta_\ell\sum_iX_i}e^{-i\gamma_\ell H_C}|\psi_{\ell-1}\rangle,\qquad |\psi_0\rangle=|+\rangle^{\otimes n} \]
+\end{frame}
+\begin{frame}{The four-cycle benchmark}
+\begin{itemize}
+\item The four-vertex cycle has an exact maximum cut of four edges and a uniform-random expected cut of two.
+\item Expected cut is not the cut of every sampled string.
+\end{itemize}
+\end{frame}
+\begin{frame}{Depth, constraints and what QAOA does not guarantee}
+\begin{itemize}
+\item Increasing p enlarges the ideal variational family: append a layer with zero angles to recover the shallower state.
+\item The transverse-X mixer explores all bit strings and does not preserve a fixed Hamming weight.
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss, calculate, check}
+With our minimization convention, what rotation implements exp(-i gamma J ZiZj)?
+\medskip\begin{block}{After discussion}
+RZZ(2 gamma J), or CNOT(i,j), RZ(2 gamma J) on j, then CNOT(i,j). The rotation convention is exp(-i angle ZiZj/2).
+\end{block}
+\end{frame}
+\section{Portfolio selection as constrained optimization}
+\begin{frame}{8. Portfolio selection as constrained optimization}
+Use the textbook finance example to distinguish optimization quality from financial prediction.\medskip
+\begin{itemize}
+\item Derive a cardinality-constrained mean-variance selection QUBO.
+\item Check penalty sufficiency and report feasible-solution statistics.
+\item Explain the limits of archival returns and in-sample portfolio experiments.
+\end{itemize}
+\medskip\footnotesize Lab: 05\_portfolio\_qaoa.ipynb
+\end{frame}
+\begin{frame}{Define what a binary asset decision means}
+\begin{itemize}
+\item Let x-i indicate selection of asset i.
+\item With binary variables this is an equal-unit selection model: the sum of x is a cardinality constraint.
+\end{itemize}
+\medskip
+\[ C(x)=-\mu^Tx+\lambda x^T\Sigma x+A\left(\sum_i x_i-K\right)^2 \]
+\end{frame}
+\begin{frame}{Derive and audit the penalty}
+\begin{itemize}
+\item Expanding the square gives Q = lambda Sigma + A 11-transpose, then adds -mu-i - 2AK to each diagonal.
+\item For a known feasible reference cost f-ref, a sufficient penalty satisfies A greater than the largest positive value of (f-ref minus f(x)) divided by the squared violation over infeasible strings.
+\end{itemize}
+\medskip
+\[ Q=\lambda\Sigma+A\mathbf1\mathbf1^T+\operatorname{diag}(-\mu-2AK\mathbf1),\qquad c_0=AK^2 \]
+\end{frame}
+\begin{frame}{Compare feasible decisions with feasible decisions}
+\begin{itemize}
+\item Only six of the sixteen strings select exactly two assets.
+\item Report how many samples are discarded by postselection.
+\end{itemize}
+\end{frame}
+\begin{frame}{Use archival price data honestly}
+\begin{itemize}
+\item A second part of the notebook reads the price matrix bundled with BookFYS5419.
+\item This extension demonstrates how estimated means and covariances enter the optimization.
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss, calculate, check}
+Does a large penalty guarantee that every finite-depth QAOA sample is feasible?
+\medskip\begin{block}{After discussion}
+No. A sufficient penalty can ensure feasible ground states, but an approximate prepared state has support on excited and infeasible strings. Report its feasible probability, or design a constraint-preserving mixer and initial state.
+\end{block}
+\end{frame}
+\section{Simulation, phase estimation and a credible next step}
+\begin{frame}{9. Simulation, phase estimation and a credible next step}
+Place hybrid algorithms in the wider quantum-computing toolbox and defend an experiment.\medskip
+\begin{itemize}
+\item Explain how Hamiltonian simulation and phase estimation differ from VQE.
+\item Separate logical resources, physical resources and measured hardware costs.
+\item Write a feasibility brief with baselines, uncertainty and a stopping rule.
+\end{itemize}
+\medskip\footnotesize Lab: 03\_many\_body.ipynb
+\end{frame}
+\begin{frame}{Time evolution: another use of the same Pauli Hamiltonian}
+\begin{itemize}
+\item Real-time dynamics applies exp(-itH) to an initial state and measures observables at selected times.
+\item The many-body notebook compares exact Hubbard-dimer evolution with first-order splitting into hopping and interaction.
+\end{itemize}
+\medskip
+\[ e^{-it(A+B)}\approx\left(e^{-itA/r}e^{-itB/r}\right)^r \]
+\end{frame}
+\begin{frame}{Phase estimation and energy resolution}
+\begin{itemize}
+\item Quantum phase estimation extracts the phase of an eigenvalue of a controlled unitary, commonly a time-evolution operator.
+\item With U = exp(-itH), the phase represents minus energy times t modulo 2pi.
+\end{itemize}
+\medskip
+\[ \phi=-\frac{Et}{2\pi}\pmod 1,\qquad \Delta E\approx\frac{2\pi}{t\,2^m} \]
+\end{frame}
+\begin{frame}{From local tests to a device or resource estimate}
+\begin{itemize}
+\item A device run requires compilation to the target connectivity and native gates, observable-layout handling, shot allocation, and a record of device and calibration conditions.
+\item QDK provides tools for resource analysis, but an estimate depends on an explicit algorithm, error target, gate model and hardware assumptions.
+\end{itemize}
+\end{frame}
+\begin{frame}{The final feasibility brief}
+\begin{itemize}
+\item Choose one materials, molecular or optimization question.
+\item Give a criterion that would justify continuing and a result that would justify stopping or changing approach.
+\end{itemize}
+\end{frame}
+\begin{frame}{Discuss, calculate, check}
+If an input has squared ground-state overlap 0.01, what does a precise phase-estimation readout guarantee?
+\medskip\begin{block}{After discussion}
+It can resolve an eigenphase accurately conditional on the eigencomponent sampled. Without further preparation or amplification the ground component still occurs with probability about one percent; precision alone does not solve the overlap problem.
+\end{block}
+\end{frame}
+\begin{frame}{H2: energies with the same basis and geometry}\centering\includegraphics[width=.89\linewidth,height=.72\textheight,keepaspectratio]{results/h2-convergence.pdf}\par\scriptsize Executed local classical simulations; exact-expectation training.\end{frame}
+\begin{frame}{Many-body references and a restricted ansatz}\centering\includegraphics[width=.89\linewidth,height=.72\textheight,keepaspectratio]{results/many-body.pdf}\par\scriptsize Executed local classical simulations; exact-expectation training.\end{frame}
+\begin{frame}{Finite-shot uncertainty is a separate error source}\centering\includegraphics[width=.89\linewidth,height=.72\textheight,keepaspectratio]{results/shot-scaling.pdf}\par\scriptsize Executed local classical simulations; exact-expectation training.\end{frame}
+\begin{frame}{Portfolio feasibility and optimal-solution probability}\centering\includegraphics[width=.89\linewidth,height=.72\textheight,keepaspectratio]{results/portfolio-probabilities.pdf}\par\scriptsize Executed local classical simulations; exact-expectation training.\end{frame}
+\begin{frame}{Defend a one-page feasibility brief}
+\begin{itemize}
+\item Task, physical or decision model, units, sector or constraints.
+\item Competitive classical reference and a useful accuracy target.
+\item Circuit, parameter-selection budget, measurement settings and total shots.
+\item What was tested; what remains assumed; what could fail.
+\item Success criterion, stopping rule and the next uncertainty to resolve.
+\end{itemize}
+\end{frame}
+\begin{frame}{Sources and next steps}\small
+\begin{itemize}
+\item FYS5419: quantum foundations, VQE, Jordan-Wigner and QAOA.
+\item QuantumComputing: chapters 2-8 and Appendix A / companion notebook.
+\item BookFYS5419: chapter 10, QAOA and portfolio examples.
+\item Peruzzo et al. (2013/2014); Farhi, Goldstone and Gutmann (2014).
+\item Official Qiskit, QDK and Qiskit Nature documentation; tested versions in results.json.
+\item Full derivations, all 27 worked answers and provenance are in the workbook and package.
+\end{itemize}
+\end{frame}
+\end{document}

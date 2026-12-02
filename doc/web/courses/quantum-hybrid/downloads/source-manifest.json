@@ -1,0 +1,161 @@
+{
+  "snapshot_date": "2026-12-02",
+  "note": "Read-only source snapshot. Hashes identify material adapted or retained as background; full source files are not redistributed.",
+  "files": [
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/chapter2.tex",
+      "sha256": "39f96cafbb262eaba5b6f4b7b575149b1b5e1cb433e552b5a06c78858eb39687",
+      "bytes": 119714
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/chapter3.tex",
+      "sha256": "5a1aa4c57bc9f22c25b050c38c88f95fa1777e4bd15d9878600c994e13d0c499",
+      "bytes": 113523
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/chapter4.tex",
+      "sha256": "b71fdc2384334104c2e32287035b975ed9a9a9f8799434066576f55d59f76bf9",
+      "bytes": 98742
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/chapter5.tex",
+      "sha256": "68615e42927ad5abb6eb5b26b4bda4762322b550ea87aa529f51e716d964c832",
+      "bytes": 72453
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/chapter6.tex",
+      "sha256": "c9192c0bb2a2cdadc4153dc2996bb5c3858f470ab49afdea2f500fd4f6fcc779",
+      "bytes": 132813
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/chapter7.tex",
+      "sha256": "e2fd9a25395cab370c26c4c3fa5d822b467aadf469a1a50ff94e8cf509ee4909",
+      "bytes": 121204
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/chapter8.tex",
+      "sha256": "fd00fe8752fbb0c391d1991c314ec0b1910ab44772ce95e3c24d6198feecd518",
+      "bytes": 112035
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/appendix1.tex",
+      "sha256": "8d31b829f798d0bd0214d9f6e1e0b6ccfb4f10dbf03f3ade1aff6a96fb3560d5",
+      "bytes": 96963
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/Notebooks/appendixA/appendix1.ipynb",
+      "sha256": "0425e4c8d4901d3fc7cd2360e40888997a25ee48c9347e4c1b731551cd03abe6",
+      "bytes": 438491
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/BookFYS5419/chapter10.tex",
+      "sha256": "810628f578fd201eeb3c3f3f96999bef0068224c5e742f2497945730bc5512fe",
+      "bytes": 70287
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/BookFYS5419/Notebooks/chapter10/chapter10.ipynb",
+      "sha256": "3eeae762ca38cac04e2d7a638f0e26df45febe1668660281e7356b73cb51590d",
+      "bytes": 1156874
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/BookFYS5419/BookPrograms/chapter10/qubo.py",
+      "sha256": "6986a41644036368a77a69baa8ee3127a5da505dab2ccbc3e0451394f98a4886",
+      "bytes": 6668
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/BookFYS5419/BookPrograms/chapter10/qaoa.py",
+      "sha256": "e4f238cffa45e0fbe2a88c031a331f91af5ac9396b7ea30bf8487961a52e5dca",
+      "bytes": 11040
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/BookFYS5419/BookPrograms/chapter10/portfolio.py",
+      "sha256": "e94eddd361d7ef1616d297011d14331346bfd9f500cc469c44e682206860e04c",
+      "bytes": 9997
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/BookFYS5419/BookPrograms/chapter10/sp500_weekly.csv",
+      "sha256": "4743a5dfce740102fe41a632d26879a02f982b8357313a0ccbcd881ada9b93b9",
+      "bytes": 4612
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/BookPrograms/appendixA/tutorial_models.py",
+      "sha256": "e484324f12c4794edf26aea5fd92a6991ad90e67c10361a6c07d76a1e4d71931",
+      "bytes": 6076
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/BookPrograms/appendixA/qdk_basics.py",
+      "sha256": "863ffa46699e213556b54092d1446e1eb695a2d79a0cebc4f5653337c4788d46",
+      "bytes": 8255
+    },
+    {
+      "path": "/Users/mhjensen/Books/QuantumComputing/doc/Book/BookPrograms/appendixA/basics.qs",
+      "sha256": "840c4f71a02d6427e6e9e4c5a5a839f55a532831211f2c2131abcd5399d4a41b",
+      "bytes": 3213
+    },
+    {
+      "path": "/Users/mhjensen/Teaching/FYS5419/README.md",
+      "sha256": "672b08f1968bbee32ae8a3b93e954bc00c0749287e4254b17f88186559f795c9",
+      "bytes": 7751
+    },
+    {
+      "path": "/Users/mhjensen/Teaching/FYS5419/doc/src/week1/week1.do.txt",
+      "sha256": "5cd55f84875921ae6f57c8c22be68e8bfe239154970fe28a69143bbab9d6a0c2",
+      "bytes": 68293
+    },
+    {
+      "path": "/Users/mhjensen/Teaching/FYS5419/doc/src/week2/week2.do.txt",
+      "sha256": "700dff756a1dd8ab8c76eeb67163b568445bfcd88b728a21c7624b597ee95312",
+      "bytes": 28831
+    },
+    {
+      "path": "/Users/mhjensen/Teaching/FYS5419/doc/src/week3/week3.do.txt",
+      "sha256": "7a5b02628b04e5fd3386028a1449f238982d14d86593965c06288f70540b809a",
+      "bytes": 32622
+    },
+    {
+      "path": "/Users/mhjensen/Teaching/FYS5419/doc/src/week4/week4.do.txt",
+      "sha256": "bc152e0b2647cd48b122d6a71980d0d876f7937ca94ef2c31a0cde2aa1516853",
+      "bytes": 39233
+    },
+    {
+      "path": "/Users/mhjensen/Teaching/FYS5419/doc/src/week5/week5.do.txt",
+      "sha256": "f09989da5f2823d038d7ab06118e0d30403fa319811235f6e5e236e71b522e89",
+      "bytes": 39159
+    },
+    {
+      "path": "/Users/mhjensen/Teaching/FYS5419/doc/src/week6/week6.do.txt",
+      "sha256": "eee243778492d627e69ef5531e3b5a5a657156da9019e013e9e47c7f18ab15ed",
+      "bytes": 28844
+    },
+    {
+      "path": "/Users/mhjensen/Teaching/FYS5419/doc/src/week7/week7.do.txt",
+      "sha256": "8686db157bbaba2f9d2e73a868e7b026851da5f605b262c0da75e754e1a5c93b",
+      "bytes": 19334
+    },
+    {
+      "path": "/Users/mhjensen/Teaching/FYS5419/doc/src/week8/week8.do.txt",
+      "sha256": "c950d2fed5927ac80d30009c0168cb531ed6db76c3613b19a6b6a9ad11215f38",
+      "bytes": 22472
+    },
+    {
+      "path": "/Users/mhjensen/Teaching/FYS5419/doc/src/week9/week9.do.txt",
+      "sha256": "f4c15de1170c6ff96312270deac9c1966735191e0bad18847b550aa34fd99d53",
+      "bytes": 65765
+    },
+    {
+      "path": "/Users/mhjensen/Teaching/FYS5419/doc/src/week10/week10.do.txt",
+      "sha256": "d56404dc4673f79ecbe6c6c7d0c115495772f7c2cfd92b79f7eb86e5675de50e",
+      "bytes": 44835
+    },
+    {
+      "path": "/Users/mhjensen/Teaching/FYS5419/doc/src/week11/week11.do.txt",
+      "sha256": "cd551a2ccef7dd9b7172abc4ad6969c08aa5edb9f540f974ceaca8595a7016a8",
+      "bytes": 4076
+    },
+    {
+      "path": "/Users/mhjensen/Teaching/FYS5419/doc/src/week12/week12.do.txt",
+      "sha256": "25d50605451c9a93a7a373a7faa6cdb334aa2719ef6430ad7a55fd35457c9d25",
+      "bytes": 1137
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "molecule": "H2",
+  "distance_angstrom": 0.735,
+  "basis": "sto3g",
+  "charge": 0,
+  "spin_2S": 0,
+  "num_particles": [
+    1,
+    1
+  ],
+  "num_spatial_orbitals": 2,
+  "ordering": "qubit 0 leftmost; alpha orbital 0, alpha orbital 1, beta orbital 0, beta orbital 1",
+  "electronic_terms": [
+    [
+      "IIII",
+      -0.8105479805373281
+    ],
+    [
+      "ZIII",
+      0.1721839326191555
+    ],
+    [
+      "IZII",
+      -0.22575349222402363
+    ],
+    [
+      "IIZI",
+      0.17218393261915538
+    ],
+    [
+      "IIIZ",
+      -0.22575349222402363
+    ],
+    [
+      "ZZII",
+      0.1209126326177663
+    ],
+    [
+      "ZIZI",
+      0.1689275387008791
+    ],
+    [
+      "ZIIZ",
+      0.16614543256382416
+    ],
+    [
+      "YYYY",
+      0.04523279994605785
+    ],
+    [
+      "YYXX",
+      0.04523279994605785
+    ],
+    [
+      "XXYY",
+      0.04523279994605785
+    ],
+    [
+      "XXXX",
+      0.04523279994605785
+    ],
+    [
+      "IZZI",
+      0.16614543256382416
+    ],
+    [
+      "IZIZ",
+      0.17464343068300414
+    ],
+    [
+      "IIZZ",
+      0.1209126326177663
+    ]
+  ],
+  "nuclear_repulsion_hartree": 0.7199689944489797,
+  "hartree_fock_total_hartree": -1.1169989967540044,
+  "source": "Generated locally with PySCFDriver and JordanWignerMapper; see regenerate_h2.py",
+  "date": "2026-12-02"
+}

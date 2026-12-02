@@ -1,0 +1,7 @@
+# Versions used to execute this iteration (Python 3.12).
+numpy==2.3.5
+scipy==1.18.1
+matplotlib==3.11.2
+qiskit==2.5.0
+qdk==1.34.0
+jupyterlab>=4,<5
